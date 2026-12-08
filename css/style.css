@@ -1,0 +1,52 @@
+/* Prilagođeni stilovi u duhu Microsoft Fluent UI dizajna */
+body {
+    background-color: #f5f7fa;
+    color: #242424;
+    scroll-behavior: smooth;
+}
+.fluent-card {
+    background: #ffffff;
+    border: 1px solid #e1dfdd;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04), 0 0.5px 1.5px rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.fluent-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+.code-block {
+    background-color: #1e2229;
+    color: #e6edf3;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    overflow-x: auto;
+}
+.tab-active {
+    border-bottom: 3px solid #0078d4;
+    color: #0078d4;
+    font-weight: 600;
+}
+.option-btn {
+    transition: all 0.15s ease;
+}
+.option-btn:hover:not(:disabled) {
+    background-color: #f0f7ff;
+    border-color: #0078d4;
+}
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #a1a1a1;
+}
