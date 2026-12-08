@@ -2,7 +2,9 @@
 // =========================================================================
 // STANJE APLIKACIJE (STATE)
 // =========================================================================
-let selectedMode = 'all'; // 'all' | 'short' | 'category'
+let selectedMode = 'exam'; // 'exam' | 'all' | 'short' | 'category' | 'missed' | 'unseen'
+const QUIZ_MODES = ['exam', 'all', 'short', 'category', 'missed', 'unseen'];
+const EXAM_LENGTH = 50;
 let activeQuestions = [];
 let currentIndex = 0;
 // userAnswers[i] čuva odgovor korisnika za pitanje i (index, niz indeksa, ili niz boolean-a)
@@ -40,8 +42,8 @@ function switchView(viewName) {
 // =========================================================================
 function selectQuizMode(mode) {
     selectedMode = mode;
-    const modes = ['all', 'short', 'category'];
-    modes.forEach(m => {
+    document.getElementById('mode-empty-msg').classList.add('hidden');
+    QUIZ_MODES.forEach(m => {
         const el = document.getElementById(`mode-${m}`);
         if (m === mode) {
             el.className = "mode-card text-left p-4 rounded-xl border-2 border-azure-500 bg-azure-50 transition";
@@ -69,19 +71,57 @@ function shuffleArray(array) {
     return arr;
 }
 
+/**
+ * Vraća kopiju pitanja sa izmešanim opcijama i preračunatim tačnim indeksima.
+ * Pitanja tipa matrix ostaju ista (tvrdnje se ne mešaju).
+ */
+function shuffleOptions(q) {
+    if (q.type !== 'single' && q.type !== 'multi') return q;
+    const order = shuffleArray(q.options.map((_, i) => i));   // order[novi] = stari
+    const newIndexOf = old => order.indexOf(old);
+    return {
+        ...q,
+        options: order.map(i => q.options[i]),
+        correct: q.type === 'single' ? newIndexOf(q.correct) : q.correct.map(newIndexOf)
+    };
+}
+
 function startQuiz(customQuestionList = null) {
     const shouldShuffle = document.getElementById('shuffle-questions').checked;
 
+    const orderOrShuffle = list => shouldShuffle ? shuffleArray(list) : [...list];
+
     if (customQuestionList) {
         activeQuestions = [...customQuestionList];
+    } else if (selectedMode === 'exam') {
+        activeQuestions = buildExamQuestions();
     } else if (selectedMode === 'all') {
-        activeQuestions = shouldShuffle ? shuffleArray(QUESTIONS_DB) : [...QUESTIONS_DB];
+        activeQuestions = orderOrShuffle(QUESTIONS_DB);
     } else if (selectedMode === 'short') {
         activeQuestions = shuffleArray(QUESTIONS_DB).slice(0, 15);
     } else if (selectedMode === 'category') {
         const catId = parseInt(document.getElementById('category-select').value, 10);
-        const filtered = QUESTIONS_DB.filter(q => q.category === catId);
-        activeQuestions = shouldShuffle ? shuffleArray(filtered) : filtered;
+        activeQuestions = orderOrShuffle(QUESTIONS_DB.filter(q => q.category === catId));
+    } else if (selectedMode === 'missed') {
+        const progress = loadProgress();
+        activeQuestions = orderOrShuffle(QUESTIONS_DB.filter(q => progress[q.id] && progress[q.id].c === false));
+    } else if (selectedMode === 'unseen') {
+        const progress = loadProgress();
+        activeQuestions = orderOrShuffle(QUESTIONS_DB.filter(q => !progress[q.id]));
+    }
+
+    if (activeQuestions.length === 0) {
+        const msg = document.getElementById('mode-empty-msg');
+        msg.textContent = selectedMode === 'missed'
+            ? 'Trenutno nemaš pogrešnih pitanja. Odradi neki test pa se vrati ovde.'
+            : 'Odgovorio/la si na sva pitanja bar jednom. Izaberi drugi režim.';
+        msg.classList.remove('hidden');
+        return;
+    }
+
+    // Mešanje ponuđenih odgovora, da tačan odgovor ne bi uvek bio na istom mestu
+    if (!customQuestionList) {
+        activeQuestions = activeQuestions.map(shuffleOptions);
     }
 
     currentIndex = 0;
@@ -96,7 +136,26 @@ function startQuiz(customQuestionList = null) {
     renderQuestion();
 }
 
+/**
+ * Simulacija ispita: nasumična pitanja raspoređena po grupama
+ * prema zvaničnim težinama (GROUPS[...].weight).
+ */
+function buildExamQuestions() {
+    const total = Math.min(EXAM_LENGTH, QUESTIONS_DB.length);
+    const groupIds = Object.keys(GROUPS).map(Number);
+    const picked = [];
+    groupIds.forEach((g, i) => {
+        const pool = shuffleArray(QUESTIONS_DB.filter(q => CATEGORY_INFO[q.category].group === g));
+        const count = i === groupIds.length - 1
+            ? total - picked.length
+            : Math.round(total * GROUPS[g].weight);
+        picked.push(...pool.slice(0, count));
+    });
+    return shuffleArray(picked);
+}
+
 function resetToSetup() {
+    renderSetupInfo();
     document.getElementById('quiz-active').classList.add('hidden');
     document.getElementById('quiz-results').classList.add('hidden');
     document.getElementById('quiz-setup').classList.remove('hidden');
@@ -330,7 +389,7 @@ function checkCurrentAnswer() {
         checkedStatus[currentIndex] = JSON.stringify(sortedUser) === JSON.stringify(sortedCorrect);
     } else if (q.type === 'matrix') {
         if (!Array.isArray(ans) || ans.includes(null)) {
-            valMsg.textContent = "Molimo te da označiš 'Da' ili 'Ne' za sve tri tvrdnje pre provere.";
+            valMsg.textContent = "Molimo te da označiš 'Da' ili 'Ne' za svaku tvrdnju pre provere.";
             valMsg.classList.remove('hidden');
             return;
         }
@@ -338,6 +397,7 @@ function checkCurrentAnswer() {
     }
 
     valMsg.classList.add('hidden');
+    recordAnswer(q.id, checkedStatus[currentIndex]);
     updateScoreBoard();
     renderQuestion();
 }
@@ -406,6 +466,15 @@ function showResults() {
         retryBtn.classList.add('hidden');
     }
 
+    renderCategoryBars(
+        document.getElementById('results-by-category'),
+        cat => {
+            const idxs = activeQuestions.map((q, i) => q.category === cat ? i : -1).filter(i => i >= 0);
+            return { total: idxs.length, correct: idxs.filter(i => checkedStatus[i] === true).length };
+        },
+        true
+    );
+
     // Detaljan spisak svih pitanja sa rezultatima
     const breakdown = document.getElementById('results-breakdown');
     breakdown.innerHTML = '';
@@ -458,3 +527,107 @@ function escapeHtml(str) {
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
 }
+
+// =========================================================================
+// NAPREDAK (localStorage) I INICIJALIZACIJA
+// =========================================================================
+const PROGRESS_KEY = 'ai901-progress-v1';
+
+// Oblik: { [questionId]: { c: true|false (poslednji odgovor tačan), n: broj pokušaja } }
+function loadProgress() {
+    try {
+        return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {};
+    } catch (e) {
+        return {};
+    }
+}
+
+function saveProgress(progress) {
+    try {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+    } catch (e) {
+        // Privatni režim ili blokiran storage: napredak se jednostavno ne pamti.
+    }
+}
+
+function recordAnswer(questionId, isCorrect) {
+    const progress = loadProgress();
+    const prev = progress[questionId] || { n: 0 };
+    progress[questionId] = { c: isCorrect, n: prev.n + 1 };
+    saveProgress(progress);
+}
+
+function resetProgress() {
+    if (!confirm('Da li sigurno želiš da obrišeš ceo zapamćeni napredak?')) return;
+    try { localStorage.removeItem(PROGRESS_KEY); } catch (e) { /* ignoriši */ }
+    renderSetupInfo();
+}
+
+/**
+ * Crta trake po oblastima. statsFor(cat) vraća { total, correct }.
+ * Kada je onlyPresent true, preskaču se oblasti bez pitanja.
+ */
+function renderCategoryBars(container, statsFor, onlyPresent) {
+    container.innerHTML = '';
+    Object.keys(CATEGORY_INFO).map(Number).forEach(cat => {
+        const { total, correct, label } = statsFor(cat);
+        if (onlyPresent && total === 0) return;
+        const pct = total ? Math.round((correct / total) * 100) : 0;
+        const color = pct >= 70 ? '#059669' : (pct >= 40 ? '#d97706' : '#e11d48');
+        const row = document.createElement('div');
+        row.className = 'space-y-1';
+        row.innerHTML = `
+            <div class="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                <span class="text-gray-800 font-medium truncate">${escapeHtml(CATEGORIES[cat])}</span>
+                <span class="text-gray-500 shrink-0">${label || `${correct}/${total} • ${pct}%`}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div>
+        `;
+        container.appendChild(row);
+    });
+}
+
+function renderSetupInfo() {
+    const progress = loadProgress();
+    const missed = QUESTIONS_DB.filter(q => progress[q.id] && progress[q.id].c === false).length;
+    const unseen = QUESTIONS_DB.filter(q => !progress[q.id]).length;
+    document.getElementById('missed-count').textContent = missed;
+    document.getElementById('unseen-count').textContent = unseen;
+
+    renderCategoryBars(document.getElementById('progress-overview'), cat => {
+        const qs = QUESTIONS_DB.filter(q => q.category === cat);
+        const answered = qs.filter(q => progress[q.id]);
+        const correct = answered.filter(q => progress[q.id].c).length;
+        return {
+            total: qs.length,
+            correct,
+            label: `${correct}/${qs.length} tačno (${answered.length} odg.)`
+        };
+    });
+}
+
+function initApp() {
+    document.querySelectorAll('[data-qtotal]').forEach(el => { el.textContent = QUESTIONS_DB.length; });
+    document.querySelectorAll('[data-qcount]').forEach(el => {
+        const cat = Number(el.dataset.qcount);
+        el.textContent = `${QUESTIONS_DB.filter(q => q.category === cat).length} pitanja za vežbu`;
+    });
+
+    const select = document.getElementById('category-select');
+    select.innerHTML = '';
+    Object.keys(GROUPS).map(Number).forEach(g => {
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = `Grupa ${g}: ${GROUPS[g].name}`;
+        Object.entries(CATEGORY_INFO).filter(([, c]) => c.group === g).forEach(([id]) => {
+            const opt = document.createElement('option');
+            opt.value = id;
+            opt.textContent = `${CATEGORIES[id]} (${QUESTIONS_DB.filter(q => q.category === Number(id)).length} pitanja)`;
+            optgroup.appendChild(opt);
+        });
+        select.appendChild(optgroup);
+    });
+
+    renderSetupInfo();
+}
+
+initApp();

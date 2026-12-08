@@ -39,7 +39,7 @@
                     </button>
                     <button id="nav-quiz" onclick="switchView('quiz')" class="flex-1 sm:flex-initial flex items-center justify-center space-x-2 px-4 py-2 rounded-md text-sm font-medium transition-all text-azure-100 hover:text-white">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
-                        <span>2. Interaktivni test (60)</span>
+                        <span>2. Interaktivni test (<span data-qtotal></span>)</span>
                     </button>
                 </nav>
             </div>
@@ -50,7 +50,7 @@
     <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
         <!-- ===================================================================== -->
-        <!-- SEKCIJA 1: DOKUMENTACIJA ZA UČENJE (VODIČ KROZ 5 OBLASTI)             -->
+        <!-- SEKCIJA 1: VODIČ ZA UČENJE (10 OBLASTI U 2 GRUPE)                    -->
         <!-- ===================================================================== -->
         <section id="view-docs" class="space-y-8">
             <!-- Uvodni baner -->
@@ -60,9 +60,9 @@
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-azure-100 text-azure-800">
                             Priprema pre testiranja
                         </span>
-                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Vodič kroz ključne oblasti AI-901 ispita</h1>
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">Vodič kroz AI-901 ispit</h1>
                         <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
-                            Pažljivo pročitaj sažetak svih 5 ispitnih celina zasnovan na aktuelnoj Microsoft dokumentaciji za 2026. godinu. Obrati posebnu pažnju na tačne nazive parametara u Python SDK-u, JSON strukture za multimodalni audio i principe odgovorne veštačke inteligencije.
+                            Vodič prati zvanični Microsoft spisak veština (<em>Skills measured</em>, verzija od 15. aprila 2026). Ispit ima dve grupe tema; procenat pokazuje koliki deo ispita nosi svaka grupa. Uz svaku oblast su primeri koda, česte ispitne zamke i broj pitanja za vežbu.
                         </p>
                     </div>
                     <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
@@ -70,26 +70,359 @@
                             <span>Odmah započni test</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                         </button>
-                        <div class="text-xs text-center text-gray-500">Prag prolaznosti: <strong>70% (700/1000)</strong></div>
+                        <div class="text-xs text-center text-gray-500">Prag prolaznosti: <strong>700 / 1000</strong></div>
                     </div>
                 </div>
 
-                <!-- Brza navigacija po oblastima -->
-                <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap gap-2">
-                    <a href="#oblast-1" class="text-xs sm:text-sm bg-gray-100 hover:bg-azure-100 hover:text-azure-800 text-gray-700 px-3 py-1.5 rounded-md font-medium transition">1. Azure AI Foundry Portal</a>
-                    <a href="#oblast-2" class="text-xs sm:text-sm bg-gray-100 hover:bg-azure-100 hover:text-azure-800 text-gray-700 px-3 py-1.5 rounded-md font-medium transition">2. Multimodalni Audio API</a>
-                    <a href="#oblast-3" class="text-xs sm:text-sm bg-gray-100 hover:bg-azure-100 hover:text-azure-800 text-gray-700 px-3 py-1.5 rounded-md font-medium transition">3. Content Understanding</a>
-                    <a href="#oblast-4" class="text-xs sm:text-sm bg-gray-100 hover:bg-azure-100 hover:text-azure-800 text-gray-700 px-3 py-1.5 rounded-md font-medium transition">4. Analiza Teksta (Language SDK)</a>
-                    <a href="#oblast-5" class="text-xs sm:text-sm bg-gray-100 hover:bg-azure-100 hover:text-azure-800 text-gray-700 px-3 py-1.5 rounded-md font-medium transition">5. Responsible AI</a>
+                <!-- Brza navigacija po grupama i oblastima -->
+                <div class="mt-6 pt-5 border-t border-gray-100 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-gray-500">Grupa 1 • AI koncepti i mogućnosti • 40–45%</div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="#oblast-1" class="nav-chip">1. Responsible AI</a>
+                            <a href="#oblast-2" class="nav-chip">2. Generativni AI i promptovi</a>
+                            <a href="#oblast-3" class="nav-chip">3. AI scenariji</a>
+                            <a href="#oblast-4" class="nav-chip">4. Analiza teksta</a>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-gray-500">Grupa 2 • Rešenja u Microsoft Foundry-ju • 55–60%</div>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="#oblast-5" class="nav-chip">5. Foundry portal i SDK</a>
+                            <a href="#oblast-6" class="nav-chip">6. Agenti</a>
+                            <a href="#oblast-7" class="nav-chip">7. Multimodalni audio</a>
+                            <a href="#oblast-8" class="nav-chip">8. Azure Speech</a>
+                            <a href="#oblast-9" class="nav-chip">9. Vizija i slike</a>
+                            <a href="#oblast-10" class="nav-chip">10. Content Understanding</a>
+                        </div>
+                    </div>
                 </div>
+            </div>
+
+            <!-- ================================================================= -->
+            <!-- GRUPA 1                                                           -->
+            <!-- ================================================================= -->
+            <div class="group-heading">
+                <span class="group-badge">Grupa 1 • 40–45%</span>
+                <h2>Identifikovanje AI koncepata i mogućnosti</h2>
             </div>
 
             <!-- OBLAST 1 -->
             <article id="oblast-1" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
                 <div class="flex items-start justify-between border-b border-gray-100 pb-4">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 1 • 12 ispitnih pitanja</span>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">Postavljanje modela i rad u Azure AI Foundry portalu</h2>
+                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 1 • <span data-qcount="1"></span></span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">Odgovorna veštačka inteligencija (Responsible AI)</h2>
+                    </div>
+                    <span class="bg-azure-50 text-azure-700 border border-azure-200 px-3 py-1 rounded-lg text-xs font-semibold hidden sm:inline-block">Governance &amp; Ethics</span>
+                </div>
+                <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                    Microsoftov okvir odgovorne AI ima <strong>šest principa</strong>: Fairness, Reliability and safety, Privacy and security, Inclusiveness, Transparency i Accountability. Na ispitu se za svaki traži prepoznavanje na osnovu primera. Najčešći su odgovornost i pravičnost.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Stub 1: Accountability -->
+                    <div class="border border-gray-200 rounded-xl p-5 bg-gray-50/60 space-y-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-8 h-8 rounded-lg bg-azure-900 text-white flex items-center justify-center font-bold text-sm">A</span>
+                            <h3 class="text-lg font-bold text-gray-900">Odgovornost (Accountability)</h3>
+                        </div>
+                        <p class="text-sm text-gray-600">
+                            Znači da <strong>ljudi ostaju odgovorni</strong> za način na koji se AI sistem dizajnira, postavlja i nadgleda. AI sistem <strong>nikada</strong> ne treba da bude konačni autoritet za odluke koje utiču na živote ljudi.
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-700 list-disc pl-5">
+                            <li><strong>Revizorski trag (Audit trail):</strong> Beleženje ko je izmenio model, zašto ga je izmenio i ko je odobrio postavljanje u produkciju (npr. u kodu: <code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded font-mono text-xs text-azure-800">audit_log.append(review)</code>).</li>
+                            <li><strong>Ljudski nadzor (Human-in-the-loop):</strong> Zahtevanje ljudskog pregleda za odluke visokog uticaja (npr. odobravanje kredita ili zahteva za osiguranje).</li>
+                            <li><strong>Jasno vlasništvo:</strong> Definisanje ko je zadužen za reagovanje na incidente kada model napravi grešku i ko odobrava objavljivanje.</li>
+                            <li><strong>Managed servisi:</strong> Čak i kada koristi upravljane (managed) AI usluge u oblaku, <strong>organizacija i dalje ostaje odgovorna (accountable)</strong> za način korišćenja i upravljanja rešenjem.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Stub 2: Fairness -->
+                    <div class="border border-gray-200 rounded-xl p-5 bg-gray-50/60 space-y-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-8 h-8 rounded-lg bg-azure-500 text-white flex items-center justify-center font-bold text-sm">F</span>
+                            <h3 class="text-lg font-bold text-gray-900">Pravičnost (Fairness)</h3>
+                        </div>
+                        <p class="text-sm text-gray-600">
+                            Znači da sistem tretira <strong>slične ljude pravično u svim grupama</strong> i izbegava različit (pristrasan) uticaj na slične demografske grupe. <em>Napomena: Pravičnost i inkluzivnost nisu identični pojmovi, niti se pravičnost odnosi na prikazivanje unutrašnjeg rada modela (to je transparentnost).</em>
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-700 list-disc pl-5">
+                            <li><strong>Reprezentativni podaci:</strong> Podaci za obuku i procenu moraju biti <strong>reprezentativni</strong> u odnosu na populaciju na koju sistem utiče. Ako je jedna grupa jedva zastupljena u podacima, javlja se visok rizik po pravičnost.</li>
+                            <li><strong>Procena po grupama:</strong> Poređenje ishoda i rezultata modela po demografskim ili starosnim grupama (npr. kod regrutacije ili odobravanja kredita) korišćenjem podataka iz stvarnog sveta.</li>
+                            <li><strong>Razlikovanje od drugih principa:</strong> Kontrola pristupa zasnovana na ulogama (RBAC) pripada principu <strong>Privacy and security</strong>, dok je dodela vlasnika i odobravanje postavljanja <strong>Accountability</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <div class="border border-gray-200 rounded-xl p-4 bg-gray-50/60 space-y-2">
+                        <h3 class="font-bold text-gray-900">Pouzdanost i bezbednost</h3>
+                        <p class="text-sm text-gray-600">Sistem radi kako je predviđeno, i u neočekivanim uslovima. Primeri: testiranje graničnih slučajeva, <em>red teaming</em>, praćenje u produkciji, filteri sadržaja.</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-4 bg-gray-50/60 space-y-2">
+                        <h3 class="font-bold text-gray-900">Privatnost i zaštita</h3>
+                        <p class="text-sm text-gray-600">Zaštita ličnih podataka i kontrola pristupa. Primeri: uklanjanje PII iz podataka, šifrovanje, RBAC, managed identity umesto ključeva.</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-4 bg-gray-50/60 space-y-2">
+                        <h3 class="font-bold text-gray-900">Inkluzivnost</h3>
+                        <p class="text-sm text-gray-600">Sistem uključuje sve ljude, i osobe sa invaliditetom. Primeri: podrška za čitače ekrana, titlovi, različiti akcenti i jezici.</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-4 bg-gray-50/60 space-y-2">
+                        <h3 class="font-bold text-gray-900">Transparentnost</h3>
+                        <p class="text-sm text-gray-600">Ljudi razumeju kako sistem radi i koja su mu ograničenja. Primeri: <em>Transparency Notes</em>, objašnjenje faktora odluke, obaveštenje da korisnik razgovara sa AI-jem.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-azure-50 border border-azure-200 rounded-lg p-4">
+                        <div class="font-semibold text-azure-900 text-sm mb-1">Alati za bezbednost sadržaja u Foundry-ju (Azure AI Content Safety)</div>
+                        <p class="text-xs sm:text-sm text-azure-800">
+                            • <strong>Filteri sadržaja</strong>: kategorije hate, sexual, violence i self-harm, i na ulazu i na izlazu<br>
+                            • <strong>Prompt Shields</strong>: jailbreak napadi i skrivene instrukcije u dokumentima<br>
+                            • <strong>Groundedness detection</strong>: odgovori koji nisu utemeljeni u izvorima (halucinacije)<br>
+                            • <strong>Protected material detection</strong>: zaštićeni tekst ili kod u odgovoru
+                        </p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                        <div class="font-semibold text-amber-800 text-sm mb-1">Kako prepoznati princip na ispitu</div>
+                        <p class="text-xs sm:text-sm text-amber-900">
+                            Ko odobrava i ko odgovara → <strong>Accountability</strong> • Isti ishodi za slične grupe → <strong>Fairness</strong> • Radi i u ekstremnim uslovima → <strong>Reliability &amp; safety</strong> • Lični podaci i pristup → <strong>Privacy &amp; security</strong> • Pristupačnost za sve → <strong>Inclusiveness</strong> • Objašnjivost i dokumentacija → <strong>Transparency</strong>
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- OBLAST 2 -->
+            <article id="oblast-2" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
+                <div class="flex items-start justify-between border-b border-gray-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 2 • <span data-qcount="2"></span></span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">Generativni AI modeli, parametri i promptovi</h2>
+                    </div>
+                    <span class="bg-azure-50 text-azure-700 border border-azure-200 px-3 py-1 rounded-lg text-xs font-semibold hidden sm:inline-block">LLM osnove</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
+                        <p><strong>Kako radi generativni model:</strong> veliki jezički model (LLM) zasnovan na <strong>transformer</strong> arhitekturi deli tekst na <strong>tokene</strong> (reči ili delove reči) i generiše odgovor tako što predviđa <strong>sledeći token</strong>, jedan po jedan. Značenje teksta predstavlja vektorima brojeva (<strong>embeddings</strong>): slični pojmovi imaju bliske vektore.</p>
+                        <ul class="space-y-2.5 list-disc pl-5">
+                            <li><strong>Context window:</strong> najveći broj tokena (prompt, istorija i odgovor zajedno) u jednom zahtevu.</li>
+                            <li><strong>Halucinacija:</strong> uverljiv, ali netačan odgovor. Smanjuje se utemeljenjem (<em>grounding</em>) preko RAG-a.</li>
+                            <li><strong>RAG (Retrieval-Augmented Generation):</strong> pronađe relevantne delove dokumenata i doda ih u prompt. Ne zahteva ponovnu obuku.</li>
+                            <li><strong>Fine-tuning:</strong> dodatna obuka modela na primerima, za specifičan stil ili format. Skuplje je i ne služi za podatke koji se često menjaju.</li>
+                        </ul>
+                        <div class="overflow-x-auto border border-gray-200 rounded-lg">
+                            <table class="min-w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-gray-50 border-b border-gray-200 text-gray-700">
+                                    <tr><th class="px-3 py-2 font-semibold">Vrsta modela</th><th class="px-3 py-2 font-semibold">Kada je birati</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr><td class="px-3 py-2 font-medium">Chat / opšti LLM (npr. GPT-5 mini, GPT-4.1)</td><td class="px-3 py-2">Razgovor, pisanje, sažimanje, opšti zadaci.</td></tr>
+                                    <tr><td class="px-3 py-2 font-medium">Reasoning (o-serija, GPT-5)</td><td class="px-3 py-2">Složeni višekoračni problemi: matematika, kod, planiranje. Sporiji i skuplji.</td></tr>
+                                    <tr><td class="px-3 py-2 font-medium">Multimodalni (GPT-4o, GPT-4.1, GPT-5)</td><td class="px-3 py-2">Ulaz sa slikom ili zvukom uz tekst.</td></tr>
+                                    <tr><td class="px-3 py-2 font-medium">Mali modeli (SLM, npr. Phi)</td><td class="px-3 py-2">Niska cena i latencija, rad na uređaju, jednostavniji zadaci.</td></tr>
+                                    <tr><td class="px-3 py-2 font-medium">Embedding (text-embedding-3-large)</td><td class="px-3 py-2">Semantička pretraga, RAG, poređenje sličnosti.</td></tr>
+                                    <tr><td class="px-3 py-2 font-medium">Generisanje slika (GPT-image)</td><td class="px-3 py-2">Nove slike iz teksta i izmene slika.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p>Modele birate u <strong>katalogu modela</strong> Foundry-ja: model kartice opisuju mogućnosti i cenu, a <strong>benchmark tabele</strong> (leaderboards) porede modele po kvalitetu, ceni i brzini.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Parametri modela</div>
+                        <div class="overflow-x-auto border border-gray-200 rounded-lg">
+                            <table class="min-w-full text-left text-xs sm:text-sm">
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800 font-medium">temperature</td><td class="px-3 py-2">Nisko (0–0.2) = dosledno i predvidivo. Visoko = kreativnije i nasumičnije.</td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800 font-medium">top_p</td><td class="px-3 py-2">Bira samo iz najverovatnijih tokena. Menjajte ili ovaj parametar ili temperature, ne oba.</td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800 font-medium">max_tokens</td><td class="px-3 py-2">Najveća dužina odgovora (u nekim API-jima <code class="font-mono text-xs">max_completion_tokens</code> / <code class="font-mono text-xs">max_output_tokens</code>).</td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800 font-medium">frequency / presence penalty</td><td class="px-3 py-2">Smanjuju ponavljanje reči i tema.</td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800 font-medium">stop</td><td class="px-3 py-2">Niz znakova na kom model prekida generisanje.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Tipovi postavljanja (deployment types)</div>
+                        <ul class="space-y-1.5 text-sm text-gray-700 list-disc pl-5">
+                            <li><strong>Standard / Global Standard / Data Zone:</strong> plaćanje po tokenu. Global koristi kapacitet u celom svetu, a Data Zone zadržava obradu u zoni (npr. EU).</li>
+                            <li><strong>Provisioned (PTU):</strong> rezervisan kapacitet i predvidiva latencija za veliko stalno opterećenje.</li>
+                            <li><strong>Batch:</strong> asinhrona obrada velikih količina zahteva (do 24h), po nižoj ceni.</li>
+                        </ul>
+
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Dobar prompt</div>
+                        <pre class="code-block p-4"><code><span class="text-gray-400"># System: uloga, pravila, format</span>
+{"role": "system", "content":
+ "Ti si asistent IT podrške kompanije Contoso.
+  Odgovaraj kratko, na srpskom, u najviše 3 koraka.
+  Ako ne znaš odgovor, reci da ne znaš."}
+
+<span class="text-gray-400"># Few-shot primer (ulaz → željeni izlaz)</span>
+{"role": "user", "content": "Ne radi mi štampač."}
+{"role": "assistant", "content": "1. Proveri kabl ..."}
+
+<span class="text-gray-400"># Pravo pitanje korisnika</span>
+{"role": "user", "content": "Ne mogu da se ulogujem na VPN."}</code></pre>
+
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                            <div class="font-semibold text-amber-800 text-sm mb-1">Ispitna zamka</div>
+                            <p class="text-xs sm:text-sm text-amber-900">
+                                Podaci se često menjaju? <strong>RAG</strong>, ne fine-tuning. Treba vam dosledan specifičan stil uz mnogo primera? <strong>Fine-tuning</strong>. Uvek prvo probajte <strong>prompt inženjering</strong> (sistemska poruka, few-shot primeri), jer je najjeftiniji.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- OBLAST 3 -->
+            <article id="oblast-3" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
+                <div class="flex items-start justify-between border-b border-gray-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 3 • <span data-qcount="3"></span></span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">AI scenariji: koji servis za koji problem</h2>
+                    </div>
+                    <span class="bg-azure-50 text-azure-700 border border-azure-200 px-3 py-1 rounded-lg text-xs font-semibold hidden sm:inline-block">AI workloads</span>
+                </div>
+
+                <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                    Na ispitu se često opisuje poslovni problem, a vi birate vrstu AI rada i servis. Sve navedene mogućnosti su dostupne kroz <strong>Microsoft Foundry</strong> (modeli i <em>Foundry Tools</em>: Azure Language, Azure Speech, Content Understanding…).
+                </p>
+
+                <div class="overflow-x-auto border border-gray-200 rounded-lg">
+                    <table class="min-w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-gray-50 border-b border-gray-200 text-gray-700">
+                            <tr>
+                                <th class="px-3 py-2 font-semibold">Scenario na ispitu</th>
+                                <th class="px-3 py-2 font-semibold">Vrsta AI rada</th>
+                                <th class="px-3 py-2 font-semibold">Servis / funkcija</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr><td class="px-3 py-2">Chatbot piše, sažima, odgovara na pitanja</td><td class="px-3 py-2">Generativni AI</td><td class="px-3 py-2">Model u Foundry-ju (npr. GPT-5 mini)</td></tr>
+                            <tr><td class="px-3 py-2">Sistem planira korake i sam poziva alate i API-je</td><td class="px-3 py-2">Agentni AI</td><td class="px-3 py-2">Foundry Agent Service</td></tr>
+                            <tr><td class="px-3 py-2">Ton recenzije, ključne teme, imena firmi, lični podaci, jezik teksta</td><td class="px-3 py-2">Analiza teksta</td><td class="px-3 py-2">Azure Language (sentiment, key phrases, NER, PII, language detection)</td></tr>
+                            <tr><td class="px-3 py-2">Snimak poziva → tekst; diktiranje</td><td class="px-3 py-2">Prepoznavanje govora (STT)</td><td class="px-3 py-2">Azure Speech</td></tr>
+                            <tr><td class="px-3 py-2">Čitanje teksta naglas, glasovni asistent</td><td class="px-3 py-2">Sinteza govora (TTS)</td><td class="px-3 py-2">Azure Speech (neuralni glasovi, SSML)</td></tr>
+                            <tr><td class="px-3 py-2">Prevod razgovora uživo</td><td class="px-3 py-2">Prevod govora</td><td class="px-3 py-2">Azure Speech translation</td></tr>
+                            <tr><td class="px-3 py-2">Opis fotografije, pitanje o slici</td><td class="px-3 py-2">Computer vision</td><td class="px-3 py-2">Multimodalni model (slika u promptu)</td></tr>
+                            <tr><td class="px-3 py-2">Ilustracija iz tekstualnog opisa</td><td class="px-3 py-2">Generisanje slika</td><td class="px-3 py-2">GPT-image modeli</td></tr>
+                            <tr><td class="px-3 py-2">Polja iz faktura, obrazaca, ličnih karata</td><td class="px-3 py-2">Ekstrakcija informacija</td><td class="px-3 py-2">Content Understanding (npr. prebuilt-invoice)</td></tr>
+                            <tr><td class="px-3 py-2">Transkript i sažetak videa ili audio snimka, analiza poziva</td><td class="px-3 py-2">Ekstrakcija informacija</td><td class="px-3 py-2">Content Understanding (prebuilt-videoSearch, prebuilt-audioSearch, prebuilt-callCenter)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-azure-50 border border-azure-200 rounded-lg p-4">
+                        <div class="font-semibold text-azure-900 text-sm mb-1">Computer vision pojmovi</div>
+                        <p class="text-xs sm:text-sm text-azure-800">
+                            • <strong>Klasifikacija slike</strong>: jedna oznaka za celu sliku („mačka“)<br>
+                            • <strong>Detekcija objekata</strong>: više objekata sa lokacijom (bounding box)<br>
+                            • <strong>OCR</strong>: štampani i rukom pisani tekst sa slike<br>
+                            • <strong>Captioning</strong>: rečenica koja opisuje sliku<br>
+                            • <strong>Face</strong>: detekcija, verifikacija (1:1), identifikacija (1:N), uz Limited Access
+                        </p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                        <div class="font-semibold text-amber-800 text-sm mb-1">Ispitna zamka</div>
+                        <p class="text-xs sm:text-sm text-amber-900">
+                            „Pretvori govor u tekst“ je <strong>STT</strong>, a „pročitaj tekst naglas“ je <strong>TTS</strong>. „Izvuci polja iz dokumenta“ je <strong>ekstrakcija informacija</strong> (Content Understanding), a ne analiza sentimenta. Agent se razlikuje od običnog chatbota po tome što <strong>preduzima akcije preko alata</strong>.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- OBLAST 4 -->
+            <article id="oblast-4" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
+                <div class="flex items-start justify-between border-b border-gray-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 4 • <span data-qcount="4"></span></span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">Analiza teksta (Azure Text Analytics / Language SDK)</h2>
+                    </div>
+                    <span class="bg-azure-50 text-azure-700 border border-azure-200 px-3 py-1 rounded-lg text-xs font-semibold hidden sm:inline-block">NLP &amp; Language</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
+                        <p>
+                            Azure Language servis pruža gotove NLP tehnike za razumevanje nestrukturiranog teksta (recenzija, imejlova podrške, izveštaja o incidentima i transkripata):
+                        </p>
+                        <ul class="space-y-3 list-disc pl-5">
+                            <li>
+                                <strong>Analiza sentimenta (<code class="font-mono text-sm text-azure-800">analyze_sentiment</code>):</strong> Klasifikuje tekst kao <strong>pozitivan, neutralan ili negativan</strong> (ili mešovit). Tipični izlazi su <em>oznaka sentimenta na nivou dokumenta</em> (<code class="font-mono text-xs">doc.sentiment</code>) i <em>ocene pouzdanosti (confidence scores)</em>.
+                            </li>
+                            <li>
+                                <strong>Izdvajanje ključnih reči (<code class="font-mono text-sm text-azure-800">extract_key_phrases</code>):</strong> Pronalazi glavne teme i koncepte (<code class="font-mono text-xs">doc.key_phrases</code>) u vidu kratke liste fraza, <strong>bez prepričavanja pasusa</strong>.
+                            </li>
+                            <li>
+                                <strong>Detekcija entiteta (Entity Detection / NER):</strong> Prepoznaje i kategoriše imenovane stavke u tekstu kao što su <strong>ljudi, organizacije, lokacije</strong>, datumi i količine.
+                            </li>
+                            <li>
+                                <strong>Sažimanje (Summarization):</strong> Stvara kratku, sažetu verziju dužeg teksta (npr. dugog izveštaja o incidentu ili transkripta sastanka). <em>Napomena: Sažimanje NE služi za dodelu pozitivnih/negativnih oznaka!</em>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Python SDK metode za analizu teksta</div>
+                        <pre class="code-block p-4"><code><span class="text-blue-400">from</span> azure.ai.textanalytics <span class="text-blue-400">import</span> TextAnalyticsClient
+
+documents = [<span class="text-green-400">"Odlična usluga u Beogradu, tim iz Contoso kompanije je bio brz!"</span>]
+
+<span class="text-gray-400"># 1. Dobijanje sentimenta i confidence scores:</span>
+sentiment_res = client.<span class="text-yellow-300">analyze_sentiment</span>(documents)
+<span class="text-blue-400">for</span> doc <span class="text-blue-400">in</span> sentiment_res:
+    <span class="text-blue-400">print</span>(doc.sentiment, doc.confidence_scores)
+
+<span class="text-gray-400"># 2. Dobijanje glavnih tema (bez sažimanja):</span>
+phrases_res = client.<span class="text-yellow-300">extract_key_phrases</span>(documents)
+<span class="text-blue-400">for</span> doc <span class="text-blue-400">in</span> phrases_res:
+    <span class="text-blue-400">print</span>(doc.key_phrases)</code></pre>
+
+                        <div class="bg-azure-50 border border-azure-200 rounded-lg p-4">
+                            <div class="font-semibold text-azure-900 text-sm mb-1">Kako razlikovati tehnike na ispitu?</div>
+                            <p class="text-xs sm:text-sm text-azure-800">
+                                • Ton / mišljenje (pozitivno/negativno) &rarr; <strong>Sentiment analysis</strong><br>
+                                • Lista glavnih pojmova bez prepričavanja &rarr; <strong>Keyword extraction</strong><br>
+                                • Ljudi, firme, gradovi &rarr; <strong>Entity detection</strong><br>
+                                • Kratak rezime dugog teksta &rarr; <strong>Summarization</strong>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="border border-gray-200 rounded-xl p-4 bg-gray-50/60 space-y-1.5">
+                        <h3 class="font-bold text-gray-900">PII detection</h3>
+                        <p class="text-sm text-gray-600">Pronalazi lične podatke (telefoni, imejlovi, brojevi dokumenata) i vraća redigovan tekst. SDK: <code class="font-mono text-xs">recognize_pii_entities</code>.</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-4 bg-gray-50/60 space-y-1.5">
+                        <h3 class="font-bold text-gray-900">Language detection</h3>
+                        <p class="text-sm text-gray-600">Vraća jezik teksta (naziv i ISO kod) i ocenu pouzdanosti. SDK: <code class="font-mono text-xs">detect_language</code>.</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-4 bg-gray-50/60 space-y-1.5">
+                        <h3 class="font-bold text-gray-900">Opinion mining</h3>
+                        <p class="text-sm text-gray-600">Sentiment po aspektu („hrana“ je pozitivna, „usluga“ negativna). Opcija analize sentimenta.</p>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-700">Sažimanje može biti <strong>ekstraktivno</strong> (bira ključne rečenice iz originala) ili <strong>apstraktivno</strong> (piše novi sažetak). Imenovane entitete vraća <code class="font-mono text-xs">recognize_entities</code>, sa kategorijom (Person, Location, Organization…) i ocenom pouzdanosti. Analize teksta mogu da se urade i preko LLM-a sa dobrim promptom, ali Azure Language daje strukturiran i predvidiv izlaz.</p>
+            </article>
+
+            <!-- ================================================================= -->
+            <!-- GRUPA 2                                                           -->
+            <!-- ================================================================= -->
+            <div class="group-heading">
+                <span class="group-badge">Grupa 2 • 55–60%</span>
+                <h2>Implementacija AI rešenja u Microsoft Foundry-ju</h2>
+            </div>
+
+            <!-- OBLAST 5 -->
+            <article id="oblast-5" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
+                <div class="flex items-start justify-between border-b border-gray-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 5 • <span data-qcount="5"></span></span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">Foundry portal, postavljanje modela i Foundry SDK</h2>
                     </div>
                     <span class="bg-azure-50 text-azure-700 border border-azure-200 px-3 py-1 rounded-lg text-xs font-semibold hidden sm:inline-block">Foundry Portal</span>
                 </div>
@@ -97,7 +430,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
                         <p>
-                            <strong>Azure AI Foundry</strong> je centralni portal za otkrivanje, postavljanje (deployment) i testiranje generativnih AI modela. Da bi interfejs odgovarao aktuelnoj Microsoft dokumentaciji, u gornjoj traci portala mora biti uključen prekidač <code class="bg-gray-100 text-azure-800 px-1.5 py-0.5 rounded font-mono text-sm">New Foundry</code>.
+                            <strong>Microsoft Foundry</strong> (ranije Azure AI Foundry) je centralni portal za otkrivanje, postavljanje (deployment) i testiranje generativnih AI modela. Da bi interfejs odgovarao aktuelnoj Microsoft dokumentaciji, u gornjoj traci portala mora biti uključen prekidač <code class="bg-gray-100 text-azure-800 px-1.5 py-0.5 rounded font-mono text-sm">New Foundry</code>.
                         </p>
                         <ul class="space-y-2.5 list-disc pl-5">
                             <li><strong>Pokretanje novog postavljanja:</strong> Putanja u portalu je <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Discover -&gt; Models</code>.</li>
@@ -141,13 +474,135 @@ response = client.chat.completions.create(
                         </div>
                     </div>
                 </div>
+            
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2 border-t border-gray-100">
+                    <div class="space-y-3 text-sm sm:text-base text-gray-700 leading-relaxed">
+                        <h3 class="font-bold text-gray-900">Lagan chat klijent preko Foundry SDK-a</h3>
+                        <ul class="space-y-2 list-disc pl-5">
+                            <li>Paket: <code class="font-mono text-sm">azure-ai-projects</code> (2.x), klasa <code class="font-mono text-sm">AIProjectClient</code>.</li>
+                            <li>Endpoint projekta: <code class="font-mono text-xs">https://&lt;resurs&gt;.services.ai.azure.com/api/projects/&lt;projekat&gt;</code> (stranica Overview projekta).</li>
+                            <li>Autentifikacija: <code class="font-mono text-sm">DefaultAzureCredential</code> (posle <code class="font-mono text-sm">az login</code>), bez ključa u kodu.</li>
+                            <li><code class="font-mono text-sm">project.get_openai_client()</code> vraća OpenAI-kompatibilan klijent. Poziv ide preko <strong>Responses API</strong> (<code class="font-mono text-sm">responses.create</code>), a tekst odgovora je u <code class="font-mono text-sm">output_text</code>.</li>
+                            <li>Za višekoračni razgovor: <code class="font-mono text-sm">conversations.create()</code> i <code class="font-mono text-sm">conversation=conversation.id</code> u svakom pozivu.</li>
+                            <li><strong>Uloga:</strong> Foundry User (ranije Azure AI User) za pozive i rad u projektu.</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Foundry SDK (Python)</div>
+                        <pre class="code-block p-4"><code><span class="text-gray-400"># pip install "azure-ai-projects>=2.3.0" azure-identity</span>
+<span class="text-blue-400">from</span> azure.identity <span class="text-blue-400">import</span> DefaultAzureCredential
+<span class="text-blue-400">from</span> azure.ai.projects <span class="text-blue-400">import</span> AIProjectClient
+
+project = <span class="text-yellow-300">AIProjectClient</span>(
+    endpoint=<span class="text-green-400">"https://&lt;resurs&gt;.services.ai.azure.com/api/projects/&lt;projekat&gt;"</span>,
+    credential=<span class="text-yellow-300">DefaultAzureCredential</span>(),
+)
+openai = project.<span class="text-yellow-300">get_openai_client</span>()
+
+response = openai.<span class="text-yellow-300">responses.create</span>(
+    model=<span class="text-green-400">"gpt-5-mini"</span>,      <span class="text-gray-400"># naziv deployment-a</span>
+    instructions=<span class="text-green-400">"Odgovaraj kratko, na srpskom."</span>,
+    input=<span class="text-green-400">"Šta je Microsoft Foundry?"</span>,
+)
+<span class="text-blue-400">print</span>(response.<span class="text-yellow-300">output_text</span>)</code></pre>
+                    </div>
+                </div>
             </article>
 
-            <!-- OBLAST 2 -->
-            <article id="oblast-2" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
+            <!-- OBLAST 6 -->
+            <article id="oblast-6" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
                 <div class="flex items-start justify-between border-b border-gray-100 pb-4">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 2 • 8 ispitnih pitanja</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 6 • <span data-qcount="6"></span></span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">Agenti u Foundry-ju (Foundry Agent Service)</h2>
+                    </div>
+                    <span class="bg-azure-50 text-azure-700 border border-azure-200 px-3 py-1 rounded-lg text-xs font-semibold hidden sm:inline-block">Agentni AI</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
+                        <p><strong>Agent</strong> koristi model da bi rasuđivao i preduzimao akcije u ime korisnika. <strong>Prompt agent</strong> je deklarativno definisan sa tri dela:</p>
+                        <ul class="space-y-2 list-disc pl-5">
+                            <li><strong>Model</strong>: postavljeni model iz kataloga (npr. <code class="font-mono text-sm">gpt-5-mini</code>).</li>
+                            <li><strong>Instrukcije</strong>: uloga, cilj, pravila i ograničenja (kao sistemska poruka).</li>
+                            <li><strong>Alati</strong>: šta agent može da uradi osim generisanja teksta.</li>
+                        </ul>
+                        <div class="overflow-x-auto border border-gray-200 rounded-lg">
+                            <table class="min-w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-gray-50 border-b border-gray-200 text-gray-700">
+                                    <tr><th class="px-3 py-2 font-semibold">Alat</th><th class="px-3 py-2 font-semibold">Kada se koristi</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr><td class="px-3 py-2 font-medium">File search</td><td class="px-3 py-2">Odgovori iz otpremljenih dokumenata (RAG).</td></tr>
+                                    <tr><td class="px-3 py-2 font-medium">Code interpreter</td><td class="px-3 py-2">Pisanje i izvršavanje Python koda: analiza CSV-a, računanje, grafikoni.</td></tr>
+                                    <tr><td class="px-3 py-2 font-medium">Web search / Grounding with Bing</td><td class="px-3 py-2">Aktuelne informacije sa interneta.</td></tr>
+                                    <tr><td class="px-3 py-2 font-medium">Foundry IQ (Azure AI Search)</td><td class="px-3 py-2">Pretraga sopstvenog indeksa znanja.</td></tr>
+                                    <tr><td class="px-3 py-2 font-medium">Function calling</td><td class="px-3 py-2">Agent traži poziv vaše funkcije, a vaša aplikacija je izvršava.</td></tr>
+                                    <tr><td class="px-3 py-2 font-medium">OpenAPI</td><td class="px-3 py-2">Poziv spoljnog REST API-ja na osnovu OpenAPI specifikacije.</td></tr>
+                                    <tr><td class="px-3 py-2 font-medium">MCP</td><td class="px-3 py-2">Alati sa Model Context Protocol servera.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p><strong>U portalu:</strong> <code class="bg-gray-100 px-1.5 py-0.5 rounded font-mono text-sm">Build → Agents → Create agent</code>: zadate naziv, model i instrukcije, dodate alate i testirate u playground-u. Postavite i dodatno pitanje da proverite da agent pamti kontekst razgovora.</p>
+                        <p><strong>Uloge:</strong> <strong>Foundry User</strong> (ranije Azure AI User) je minimum za pravljenje i testiranje agenata. <strong>Foundry Agent Consumer</strong> služi samo za pozivanje agenata.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Klijent za agenta (Python, azure-ai-projects 2.x)</div>
+                        <pre class="code-block p-4"><code><span class="text-gray-400"># pip install "azure-ai-projects>=2.3.0" azure-identity ; az login</span>
+<span class="text-blue-400">from</span> azure.identity <span class="text-blue-400">import</span> DefaultAzureCredential
+<span class="text-blue-400">from</span> azure.ai.projects <span class="text-blue-400">import</span> AIProjectClient
+<span class="text-blue-400">from</span> azure.ai.projects.models <span class="text-blue-400">import</span> PromptAgentDefinition
+
+project = AIProjectClient(
+    endpoint=<span class="text-green-400">"https://&lt;resurs&gt;.services.ai.azure.com/api/projects/&lt;projekat&gt;"</span>,
+    credential=DefaultAzureCredential(),
+)
+
+<span class="text-gray-400"># 1. Kreiranje agenta (svaka izmena = nova verzija)</span>
+agent = project.agents.<span class="text-yellow-300">create_version</span>(
+    agent_name=<span class="text-green-400">"helpdesk-agent"</span>,
+    definition=<span class="text-yellow-300">PromptAgentDefinition</span>(
+        model=<span class="text-green-400">"gpt-5-mini"</span>,
+        instructions=<span class="text-green-400">"Ti si asistent IT podrške. Odgovaraj kratko."</span>,
+    ),
+)
+
+<span class="text-gray-400"># 2. OpenAI klijent vezan za agenta</span>
+openai = project.<span class="text-yellow-300">get_openai_client</span>(agent_name=<span class="text-green-400">"helpdesk-agent"</span>)
+
+<span class="text-gray-400"># 3. Razgovor (conversation čuva istoriju)</span>
+conversation = openai.<span class="text-yellow-300">conversations.create</span>()
+response = openai.<span class="text-yellow-300">responses.create</span>(
+    conversation=conversation.id,
+    input=<span class="text-green-400">"Kako da resetujem lozinku?"</span>,
+)
+<span class="text-blue-400">print</span>(response.<span class="text-yellow-300">output_text</span>)
+
+<span class="text-gray-400"># 4. Brisanje agenta (i svih verzija)</span>
+project.agents.delete(agent_name=<span class="text-green-400">"helpdesk-agent"</span>)</code></pre>
+
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                            <div class="font-semibold text-amber-800 text-sm mb-1">Staro i novo API</div>
+                            <p class="text-xs sm:text-sm text-amber-900">
+                                Klasični Agents API (<code class="font-mono text-xs">create_agent</code>, threads, messages, runs) je <strong>zastareo</strong> i povlači se 31. marta 2027. Novi API koristi <strong>agente sa verzijama</strong>, <strong>conversations</strong> i <strong>Responses API</strong>. U starijim materijalima i pitanjima možete videti thread/run pojmove: thread odgovara conversation-u, a run pozivu responses.create.
+                            </p>
+                        </div>
+                        <div class="bg-azure-50 border border-azure-200 rounded-lg p-4">
+                            <div class="font-semibold text-azure-900 text-sm mb-1">Prompt agent i hosted agent</div>
+                            <p class="text-xs sm:text-sm text-azure-800">
+                                <strong>Prompt agent</strong> čine samo konfiguracija (model, instrukcije, alati) bez koda. <strong>Hosted agent</strong> je vaš sopstveni kod ili kontejner (Agent Framework, LangGraph…) koji Foundry pokreće.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- OBLAST 7 -->
+            <article id="oblast-7" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
+                <div class="flex items-start justify-between border-b border-gray-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 7 • <span data-qcount="7"></span></span>
                         <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">Multimodalni audio zahtevi (Chat Completions API)</h2>
                     </div>
                     <span class="bg-azure-50 text-azure-700 border border-azure-200 px-3 py-1 rounded-lg text-xs font-semibold hidden sm:inline-block">Audio &amp; Chat API</span>
@@ -202,11 +657,173 @@ response = client.chat.completions.create(
                 </div>
             </article>
 
-            <!-- OBLAST 3 -->
-            <article id="oblast-3" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
+            <!-- OBLAST 8 -->
+            <article id="oblast-8" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
                 <div class="flex items-start justify-between border-b border-gray-100 pb-4">
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 3 • 10 ispitnih pitanja</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 8 • <span data-qcount="8"></span></span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">Azure Speech: prepoznavanje, sinteza i prevod govora</h2>
+                    </div>
+                    <span class="bg-azure-50 text-azure-700 border border-azure-200 px-3 py-1 rounded-lg text-xs font-semibold hidden sm:inline-block">Speech SDK</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
+                        <p><strong>Azure Speech in Foundry Tools</strong> se koristi preko Foundry resursa. Pristupa mu se kroz Speech SDK (<code class="font-mono text-sm">azure-cognitiveservices-speech</code>), REST API, CLI ili bez koda u playground-u.</p>
+                        <ul class="space-y-2.5 list-disc pl-5">
+                            <li><strong>Speech to text (STT):</strong> real-time (mikrofon ili strim), <em>fast transcription</em> (brzo za snimljene fajlove, uz diarizaciju i detekciju jezika), <em>batch transcription</em> (velike količine fajlova, asinhrono).</li>
+                            <li><strong>Custom Speech:</strong> prilagođen model za stručne termine, akcente i buku.</li>
+                            <li><strong>Text to speech (TTS):</strong> neuralni glasovi (i HD), <em>custom voice</em>, <strong>SSML</strong> za kontrolu izgovora.</li>
+                            <li><strong>Speech translation:</strong> prevod govora u tekst ili govor u realnom vremenu.</li>
+                            <li><strong>Ostalo:</strong> detekcija jezika, <em>pronunciation assessment</em> (ocena izgovora), <em>speaker diarization</em> (ko je šta rekao), TTS avatar, Voice Live.</li>
+                        </ul>
+                        <div class="overflow-x-auto border border-gray-200 rounded-lg">
+                            <table class="min-w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-gray-50 border-b border-gray-200 text-gray-700">
+                                    <tr><th class="px-3 py-2 font-semibold">Klasa / svojstvo</th><th class="px-3 py-2 font-semibold">Namena</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800">SpeechConfig</td><td class="px-3 py-2">Ključ i endpoint (ili region) i podešavanja</td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800">speech_recognition_language</td><td class="px-3 py-2">Jezik prepoznavanja, npr. <code class="font-mono text-xs">"sr-RS"</code></td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800">speech_synthesis_voice_name</td><td class="px-3 py-2">Glas sinteze, npr. <code class="font-mono text-xs">"sr-RS-SophieNeural"</code></td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800">AudioConfig</td><td class="px-3 py-2">Ulaz: <code class="font-mono text-xs">use_default_microphone=True</code> ili <code class="font-mono text-xs">filename="a.wav"</code></td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800">AudioOutputConfig</td><td class="px-3 py-2">Izlaz: <code class="font-mono text-xs">use_default_speaker=True</code> ili <code class="font-mono text-xs">filename="out.wav"</code></td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800">SpeechRecognizer</td><td class="px-3 py-2"><code class="font-mono text-xs">recognize_once_async()</code>: jedan iskaz (do pauze, ~30 s)</td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800">SpeechSynthesizer</td><td class="px-3 py-2"><code class="font-mono text-xs">speak_text_async()</code> / <code class="font-mono text-xs">speak_ssml_async()</code></td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800">TranslationRecognizer</td><td class="px-3 py-2">Prevod; podešava se sa <code class="font-mono text-xs">SpeechTranslationConfig.add_target_language("it")</code></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Speech to text i text to speech (Python)</div>
+                        <pre class="code-block p-4"><code><span class="text-blue-400">import</span> os
+<span class="text-blue-400">import</span> azure.cognitiveservices.speech <span class="text-blue-400">as</span> speechsdk
+
+speech_config = speechsdk.<span class="text-yellow-300">SpeechConfig</span>(
+    subscription=os.environ[<span class="text-green-400">"SPEECH_KEY"</span>],
+    endpoint=os.environ[<span class="text-green-400">"ENDPOINT"</span>])   <span class="text-gray-400"># ili region=...</span>
+
+<span class="text-gray-400"># --- STT: mikrofon → tekst ---</span>
+speech_config.speech_recognition_language = <span class="text-green-400">"en-US"</span>
+audio_in = speechsdk.audio.<span class="text-yellow-300">AudioConfig</span>(use_default_microphone=<span class="text-blue-400">True</span>)
+recognizer = speechsdk.<span class="text-yellow-300">SpeechRecognizer</span>(
+    speech_config=speech_config, audio_config=audio_in)
+result = recognizer.<span class="text-yellow-300">recognize_once_async</span>().get()
+<span class="text-blue-400">if</span> result.reason == speechsdk.ResultReason.<span class="text-yellow-300">RecognizedSpeech</span>:
+    <span class="text-blue-400">print</span>(result.text)
+<span class="text-blue-400">elif</span> result.reason == speechsdk.ResultReason.NoMatch:
+    <span class="text-blue-400">print</span>(<span class="text-green-400">"Govor nije prepoznat"</span>)
+
+<span class="text-gray-400"># --- TTS: tekst → zvučnik ---</span>
+speech_config.speech_synthesis_voice_name = <span class="text-green-400">"en-US-Ava:DragonHDLatestNeural"</span>
+audio_out = speechsdk.audio.<span class="text-yellow-300">AudioOutputConfig</span>(use_default_speaker=<span class="text-blue-400">True</span>)
+synth = speechsdk.<span class="text-yellow-300">SpeechSynthesizer</span>(
+    speech_config=speech_config, audio_config=audio_out)
+res = synth.<span class="text-yellow-300">speak_text_async</span>(<span class="text-green-400">"Hello!"</span>).get()
+<span class="text-blue-400">if</span> res.reason == speechsdk.ResultReason.<span class="text-yellow-300">SynthesizingAudioCompleted</span>:
+    <span class="text-blue-400">print</span>(<span class="text-green-400">"Gotovo"</span>)</code></pre>
+
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">SSML</div>
+                        <pre class="code-block p-4"><code>&lt;speak version="1.0" xml:lang="en-US"
+       xmlns="http://www.w3.org/2001/10/synthesis"&gt;
+  &lt;voice name="en-US-Ava:DragonHDLatestNeural"&gt;
+    Welcome &lt;break time="750ms"/&gt; to the demo.
+    &lt;prosody rate="slow" pitch="high"&gt;Polako i visoko.&lt;/prosody&gt;
+  &lt;/voice&gt;
+&lt;/speak&gt;
+<span class="text-gray-400"># synth.speak_ssml_async(ssml).get()</span></code></pre>
+
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+                            <div class="font-semibold text-amber-800 text-sm mb-1">ResultReason, ispitna zamka</div>
+                            <p class="text-xs sm:text-sm text-amber-900">
+                                STT uspeh: <strong>RecognizedSpeech</strong>. TTS uspeh: <strong>SynthesizingAudioCompleted</strong>. Prevod: <strong>TranslatedSpeech</strong>. Bez prepoznatog govora: <strong>NoMatch</strong>. Greška: <strong>Canceled</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- OBLAST 9 -->
+            <article id="oblast-9" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
+                <div class="flex items-start justify-between border-b border-gray-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 9 • <span data-qcount="9"></span></span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">Vizija i generisanje slika</h2>
+                    </div>
+                    <span class="bg-azure-50 text-azure-700 border border-azure-200 px-3 py-1 rounded-lg text-xs font-semibold hidden sm:inline-block">Vision &amp; Image</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
+                        <h3 class="font-bold text-gray-900">1. Slika u promptu (multimodalni model)</h3>
+                        <p>Modeli GPT-4o, GPT-4.1, GPT-5 serije i o-serija primaju sliku uz tekst. Slika se šalje kao stavka <code class="font-mono text-sm text-azure-800">image_url</code> u nizu <code class="font-mono text-sm">content</code>:</p>
+                        <ul class="space-y-2 list-disc pl-5">
+                            <li><strong>Javni URL</strong> ili <strong>base64 data URL</strong> (<code class="font-mono text-xs">data:image/jpeg;base64,...</code>) za lokalne fajlove.</li>
+                            <li><code class="font-mono text-sm">detail</code>: <strong>low</strong> (brže i jeftinije), <strong>high</strong> (detaljnije, više tokena) ili <strong>auto</strong> (podrazumevano).</li>
+                        </ul>
+
+                        <h3 class="font-bold text-gray-900 pt-2">2. Generisanje slika</h3>
+                        <ul class="space-y-2 list-disc pl-5">
+                            <li>Modeli: <strong>GPT-image</strong> serija (gpt-image-1, -1-mini, -1.5, -2…). <strong>DALL-E 3 je povučen</strong> (mart 2026).</li>
+                            <li>Parametri: <code class="font-mono text-xs">prompt</code>, <code class="font-mono text-xs">size</code> (npr. 1024x1024, 1024x1536, 1536x1024), <code class="font-mono text-xs">quality</code> (low / medium / high), <code class="font-mono text-xs">n</code> (broj slika), <code class="font-mono text-xs">output_format</code> (png / jpeg), <code class="font-mono text-xs">background</code> (transparent uz PNG).</li>
+                            <li>Odgovor: uvek <strong>base64</strong> u <code class="font-mono text-xs">data[0].b64_json</code>.</li>
+                            <li><strong>Izmena slike (inpainting):</strong> endpoint <code class="font-mono text-xs">images/edits</code> sa slikom i <strong>maskom</strong>. Menjaju se samo transparentni delovi maske.</li>
+                            <li>I prompt i generisana slika prolaze kroz <strong>filtere sadržaja</strong>.</li>
+                        </ul>
+
+                        <h3 class="font-bold text-gray-900 pt-2">3. Azure Vision Image Analysis 4.0</h3>
+                        <p>Funkcije: <strong>Caption</strong> (rečenica o slici), <strong>Dense captions</strong> (opisi regiona), <strong>Tags</strong>, <strong>Objects</strong>, <strong>People</strong>, <strong>Read</strong> (OCR), <strong>Smart crop</strong>. <em>Servis je zastareo (deprecated) i najavljeno je povlačenje.</em> Za nova rešenja Microsoft preporučuje multimodalne GPT modele i Content Understanding.</p>
+                        <p><strong>Face:</strong> detekcija, <strong>verification (1:1)</strong>, <strong>identification (1:N)</strong>, uz politiku <strong>Limited Access</strong> (samo odobreni korisnici).</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Slika u chat zahtevu</div>
+                        <pre class="code-block p-4"><code>response = client.chat.completions.create(
+    model=deployment_name,
+    messages=[{
+        <span class="text-green-400">"role"</span>: <span class="text-green-400">"user"</span>,
+        <span class="text-green-400">"content"</span>: [
+            {<span class="text-green-400">"type"</span>: <span class="text-green-400">"text"</span>, <span class="text-green-400">"text"</span>: <span class="text-green-400">"Šta je na ovoj slici?"</span>},
+            {<span class="text-yellow-300"><span class="text-green-400">"type"</span>: <span class="text-green-400">"image_url"</span></span>,
+             <span class="text-green-400">"image_url"</span>: {
+                 <span class="text-green-400">"url"</span>: <span class="text-green-400">"data:image/jpeg;base64,..."</span>,
+                 <span class="text-yellow-300"><span class="text-green-400">"detail"</span>: <span class="text-green-400">"high"</span></span>}}
+        ]
+    }],
+    max_tokens=<span class="text-green-400">500</span>
+)</code></pre>
+
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Generisanje slike (GPT-image)</div>
+                        <pre class="code-block p-4"><code>result = client.<span class="text-yellow-300">images.generate</span>(
+    model=<span class="text-green-400">"gpt-image-1"</span>,      <span class="text-gray-400"># naziv deployment-a</span>
+    prompt=<span class="text-green-400">"medved šeta kroz šumu, akvarel"</span>,
+    n=<span class="text-green-400">1</span>, size=<span class="text-green-400">"1024x1024"</span>,
+    quality=<span class="text-green-400">"high"</span>, output_format=<span class="text-green-400">"png"</span>,
+)
+<span class="text-blue-400">import</span> base64
+img = base64.b64decode(result.data[<span class="text-green-400">0</span>].<span class="text-yellow-300">b64_json</span>)
+<span class="text-blue-400">open</span>(<span class="text-green-400">"slika.png"</span>, <span class="text-green-400">"wb"</span>).write(img)</code></pre>
+
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Image Analysis SDK</div>
+                        <pre class="code-block p-4"><code><span class="text-gray-400"># pip install azure-ai-vision-imageanalysis</span>
+<span class="text-blue-400">from</span> azure.ai.vision.imageanalysis <span class="text-blue-400">import</span> ImageAnalysisClient
+<span class="text-blue-400">from</span> azure.ai.vision.imageanalysis.models <span class="text-blue-400">import</span> VisualFeatures
+
+result = client.<span class="text-yellow-300">analyze_from_url</span>(
+    image_url=url,
+    visual_features=[VisualFeatures.CAPTION, VisualFeatures.READ])
+<span class="text-blue-400">print</span>(result.caption.text, result.caption.confidence)</code></pre>
+                    </div>
+                </div>
+            </article>
+
+            <!-- OBLAST 10 -->
+            <article id="oblast-10" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
+                <div class="flex items-start justify-between border-b border-gray-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 10 • <span data-qcount="10"></span></span>
                         <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">Razumevanje sadržaja (Azure Content Understanding)</h2>
                     </div>
                     <span class="bg-azure-50 text-azure-700 border border-azure-200 px-3 py-1 rounded-lg text-xs font-semibold hidden sm:inline-block">Document AI</span>
@@ -215,7 +832,7 @@ response = client.chat.completions.create(
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
                         <p>
-                            <strong>Azure Content Understanding</strong> omogućava izdvajanje strukturiranih informacija iz dokumenata, faktura i skeniranih obrazaca putem unapred izgrađenih (prebuilt) ili prilagođenih (custom) analizatora.
+                            <strong>Azure Content Understanding</strong> omogućava izdvajanje strukturiranih informacija iz dokumenata, slika, zvuka i videa putem unapred izgrađenih (prebuilt) ili prilagođenih (custom) analizatora.
                         </p>
                         <div class="overflow-x-auto border border-gray-200 rounded-lg">
                             <table class="min-w-full text-left text-xs sm:text-sm">
@@ -288,114 +905,51 @@ custom_analyzer = {
                         </div>
                     </div>
                 </div>
-            </article>
-
-            <!-- OBLAST 4 -->
-            <article id="oblast-4" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
-                <div class="flex items-start justify-between border-b border-gray-100 pb-4">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 4 • 10 ispitnih pitanja</span>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">Analiza teksta (Azure Text Analytics / Language SDK)</h2>
+            
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-2 border-t border-gray-100">
+                    <div class="space-y-3 text-sm sm:text-base text-gray-700 leading-relaxed">
+                        <h3 class="font-bold text-gray-900">Slike, audio i video</h3>
+                        <p>Content Understanding (Foundry Tool, GA API <code class="font-mono text-xs">2025-11-01</code>) obrađuje <strong>dokumente, slike, audio i video</strong>. Osnovni analizatori za prilagođene analizatore (<code class="font-mono text-xs">baseAnalyzerId</code>) su: <code class="font-mono text-xs">prebuilt-document</code>, <code class="font-mono text-xs">prebuilt-image</code>, <code class="font-mono text-xs">prebuilt-audio</code> i <code class="font-mono text-xs">prebuilt-video</code>.</p>
+                        <div class="overflow-x-auto border border-gray-200 rounded-lg">
+                            <table class="min-w-full text-left text-xs sm:text-sm">
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800 font-medium">prebuilt-documentSearch</td><td class="px-3 py-2">Dokument → Markdown, opisi slika, sažetak (za RAG)</td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800 font-medium">prebuilt-imageSearch</td><td class="px-3 py-2">Opis slike od jednog pasusa</td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800 font-medium">prebuilt-audioSearch</td><td class="px-3 py-2">Transkript (govornici, vreme) i sažetak</td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800 font-medium">prebuilt-videoSearch</td><td class="px-3 py-2">Segmenti sa transkriptom, opisom i ključnim kadrovima</td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800 font-medium">prebuilt-callCenter</td><td class="px-3 py-2">Teme, sentiment i ključne informacije iz poziva</td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800 font-medium">prebuilt-read / prebuilt-layout</td><td class="px-3 py-2">OCR i struktura (tabele, paragrafi), <strong>bez LLM-a</strong></td></tr>
+                                    <tr><td class="px-3 py-2 font-mono text-azure-800 font-medium">prebuilt-receipt, -idDocument, -contract…</td><td class="px-3 py-2">Domenski analizatori za računare, dokumente i ugovore</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p><strong>Metode polja:</strong> <code class="font-mono text-xs">extract</code> (vrednost kako piše, samo za dokumente), <code class="font-mono text-xs">generate</code> (model stvara vrednost, npr. sažetak), <code class="font-mono text-xs">classify</code> (izbor iz zadatih kategorija).</p>
+                        <p><strong>Modeli:</strong> generativni analizatori traže povezan <strong>chat model</strong> (npr. GPT-5.2) i <strong>embedding model</strong> (npr. text-embedding-3-large). Ne traže ih samo prebuilt-read, -layout i -digitalParse.</p>
                     </div>
-                    <span class="bg-azure-50 text-azure-700 border border-azure-200 px-3 py-1 rounded-lg text-xs font-semibold hidden sm:inline-block">NLP &amp; Language</span>
-                </div>
+                    <div class="space-y-3">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Aplikacija sa Content Understanding (Python)</div>
+                        <pre class="code-block p-4"><code><span class="text-gray-400"># pip install azure-ai-contentunderstanding</span>
+<span class="text-blue-400">from</span> azure.ai.contentunderstanding <span class="text-blue-400">import</span> ContentUnderstandingClient
+<span class="text-blue-400">from</span> azure.ai.contentunderstanding.models <span class="text-blue-400">import</span> AnalysisInput
+<span class="text-blue-400">from</span> azure.core.credentials <span class="text-blue-400">import</span> AzureKeyCredential
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed">
-                        <p>
-                            Azure Language servis pruža gotove NLP tehnike za razumevanje nestrukturiranog teksta (recenzija, imejlova podrške, izveštaja o incidentima i transkripata):
-                        </p>
-                        <ul class="space-y-3 list-disc pl-5">
-                            <li>
-                                <strong>Analiza sentimenta (<code class="font-mono text-sm text-azure-800">analyze_sentiment</code>):</strong> Klasifikuje tekst kao <strong>pozitivan, neutralan ili negativan</strong> (ili mešovit). Tipični izlazi su <em>oznaka sentimenta na nivou dokumenta</em> (<code class="font-mono text-xs">doc.sentiment</code>) i <em>ocene pouzdanosti (confidence scores)</em>.
-                            </li>
-                            <li>
-                                <strong>Izdvajanje ključnih reči (<code class="font-mono text-sm text-azure-800">extract_key_phrases</code>):</strong> Pronalazi glavne teme i koncepte (<code class="font-mono text-xs">doc.key_phrases</code>) u vidu kratke liste fraza, <strong>bez prepričavanja pasusa</strong>.
-                            </li>
-                            <li>
-                                <strong>Detekcija entiteta (Entity Detection / NER):</strong> Prepoznaje i kategoriše imenovane stavke u tekstu kao što su <strong>ljudi, organizacije, lokacije</strong>, datumi i količine.
-                            </li>
-                            <li>
-                                <strong>Sažimanje (Summarization):</strong> Stvara kratku, sažetu verziju dužeg teksta (npr. dugog izveštaja o incidentu ili transkripta sastanka). <em>Napomena: Sažimanje NE služi za dodelu pozitivnih/negativnih oznaka!</em>
-                            </li>
-                        </ul>
-                    </div>
+client = ContentUnderstandingClient(
+    endpoint=endpoint, credential=AzureKeyCredential(key))
 
-                    <div class="space-y-4">
-                        <div class="text-xs font-semibold uppercase tracking-wider text-gray-500">Python SDK metode za analizu teksta</div>
-                        <pre class="code-block p-4"><code><span class="text-blue-400">from</span> azure.ai.textanalytics <span class="text-blue-400">import</span> TextAnalyticsClient
-
-documents = [<span class="text-green-400">"Odlična usluga u Beogradu, tim iz Contoso kompanije je bio brz!"</span>]
-
-<span class="text-gray-400"># 1. Dobijanje sentimenta i confidence scores:</span>
-sentiment_res = client.<span class="text-yellow-300">analyze_sentiment</span>(documents)
-<span class="text-blue-400">for</span> doc <span class="text-blue-400">in</span> sentiment_res:
-    <span class="text-blue-400">print</span>(doc.sentiment, doc.confidence_scores)
-
-<span class="text-gray-400"># 2. Dobijanje glavnih tema (bez sažimanja):</span>
-phrases_res = client.<span class="text-yellow-300">extract_key_phrases</span>(documents)
-<span class="text-blue-400">for</span> doc <span class="text-blue-400">in</span> phrases_res:
-    <span class="text-blue-400">print</span>(doc.key_phrases)</code></pre>
-
+poller = client.<span class="text-yellow-300">begin_analyze</span>(
+    analyzer_id=<span class="text-green-400">"prebuilt-audioSearch"</span>,
+    inputs=[AnalysisInput(url=audio_url)],
+)
+result = poller.<span class="text-yellow-300">result</span>()     <span class="text-gray-400"># čeka dok status != Succeeded</span>
+content = result.contents[<span class="text-green-400">0</span>]
+<span class="text-blue-400">print</span>(content.markdown)          <span class="text-gray-400"># transkript (Speaker 1, Speaker 2…)</span>
+<span class="text-blue-400">print</span>(content.fields[<span class="text-green-400">"Summary"</span>])</code></pre>
                         <div class="bg-azure-50 border border-azure-200 rounded-lg p-4">
-                            <div class="font-semibold text-azure-900 text-sm mb-1">Kako razlikovati tehnike na ispitu?</div>
+                            <div class="font-semibold text-azure-900 text-sm mb-1">REST tok poziva</div>
                             <p class="text-xs sm:text-sm text-azure-800">
-                                • Ton / mišljenje (pozitivno/negativno) &rarr; <strong>Sentiment analysis</strong><br>
-                                • Lista glavnih pojmova bez prepričavanja &rarr; <strong>Keyword extraction</strong><br>
-                                • Ljudi, firme, gradovi &rarr; <strong>Entity detection</strong><br>
-                                • Kratak rezime dugog teksta &rarr; <strong>Summarization</strong>
+                                <code class="font-mono text-xs">POST {endpoint}/contentunderstanding/analyzers/{id}:analyze?api-version=2025-11-01</code> → <strong>202 Accepted</strong> sa zaglavljem <strong>Operation-Location</strong> → ponavljani <code class="font-mono text-xs">GET</code> na tu adresu dok <code class="font-mono text-xs">status</code> ne bude <strong>Succeeded</strong>.
                             </p>
                         </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- OBLAST 5 -->
-            <article id="oblast-5" class="fluent-card p-6 sm:p-8 space-y-6 scroll-mt-24">
-                <div class="flex items-start justify-between border-b border-gray-100 pb-4">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-azure-600">Oblast 5 • 20 ispitnih pitanja (Najveći udeo!)</span>
-                        <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">Odgovorna veštačka inteligencija (Responsible AI)</h2>
-                    </div>
-                    <span class="bg-azure-50 text-azure-700 border border-azure-200 px-3 py-1 rounded-lg text-xs font-semibold hidden sm:inline-block">Governance &amp; Ethics</span>
-                </div>
-
-                <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
-                    Čak <strong>trećina pitanja (20 od 60)</strong> u ovom testu fokusira se na dva stuba Microsoft Responsible AI okvira: <strong>Odgovornost (Accountability)</strong> i <strong>Pravičnost (Fairness)</strong>.
-                </p>
-
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <!-- Stub 1: Accountability -->
-                    <div class="border border-gray-200 rounded-xl p-5 bg-gray-50/60 space-y-3">
-                        <div class="flex items-center space-x-2">
-                            <span class="w-8 h-8 rounded-lg bg-azure-900 text-white flex items-center justify-center font-bold text-sm">A</span>
-                            <h3 class="text-lg font-bold text-gray-900">Odgovornost (Accountability)</h3>
-                        </div>
-                        <p class="text-sm text-gray-600">
-                            Znači da <strong>ljudi ostaju odgovorni</strong> za način na koji se AI sistem dizajnira, postavlja i nadgleda. AI sistem <strong>nikada</strong> ne treba da bude konačni autoritet za odluke koje utiču na živote ljudi.
-                        </p>
-                        <ul class="space-y-2 text-sm text-gray-700 list-disc pl-5">
-                            <li><strong>Revizorski trag (Audit trail):</strong> Beleženje ko je izmenio model, zašto ga je izmenio i ko je odobrio postavljanje u produkciju (npr. u kodu: <code class="bg-white border border-gray-200 px-1.5 py-0.5 rounded font-mono text-xs text-azure-800">audit_log.append(review)</code>).</li>
-                            <li><strong>Ljudski nadzor (Human-in-the-loop):</strong> Zahtevanje ljudskog pregleda za odluke visokog uticaja (npr. odobravanje kredita ili zahteva za osiguranje).</li>
-                            <li><strong>Jasno vlasništvo:</strong> Definisanje ko je zadužen za reagovanje na incidente kada model napravi grešku i ko odobrava objavljivanje.</li>
-                            <li><strong>Managed servisi:</strong> Čak i kada koristi upravljane (managed) AI usluge u oblaku, <strong>organizacija i dalje ostaje odgovorna (accountable)</strong> za način korišćenja i upravljanja rešenjem.</li>
-                        </ul>
-                    </div>
-
-                    <!-- Stub 2: Fairness -->
-                    <div class="border border-gray-200 rounded-xl p-5 bg-gray-50/60 space-y-3">
-                        <div class="flex items-center space-x-2">
-                            <span class="w-8 h-8 rounded-lg bg-azure-500 text-white flex items-center justify-center font-bold text-sm">F</span>
-                            <h3 class="text-lg font-bold text-gray-900">Pravičnost (Fairness)</h3>
-                        </div>
-                        <p class="text-sm text-gray-600">
-                            Znači da sistem tretira <strong>slične ljude pravično u svim grupama</strong> i izbegava različit (pristrasan) uticaj na slične demografske grupe. <em>Napomena: Pravičnost i inkluzivnost nisu identični pojmovi, niti se pravičnost odnosi na prikazivanje unutrašnjeg rada modela (to je transparentnost).</em>
-                        </p>
-                        <ul class="space-y-2 text-sm text-gray-700 list-disc pl-5">
-                            <li><strong>Reprezentativni podaci:</strong> Podaci za obuku i procenu moraju biti <strong>reprezentativni</strong> u odnosu na populaciju na koju sistem utiče. Ako je jedna grupa jedva zastupljena u podacima, javlja se visok rizik po pravičnost.</li>
-                            <li><strong>Procena po grupama:</strong> Poređenje ishoda i rezultata modela po demografskim ili starosnim grupama (npr. kod regrutacije ili odobravanja kredita) korišćenjem podataka iz stvarnog sveta.</li>
-                            <li><strong>Razlikovanje od drugih principa:</strong> Kontrola pristupa zasnovana na ulogama (RBAC) pripada principu <strong>Privacy and security</strong>, dok je dodela vlasnika i odobravanje postavljanja <strong>Accountability</strong>.</li>
-                        </ul>
                     </div>
                 </div>
             </article>
@@ -404,7 +958,7 @@ phrases_res = client.<span class="text-yellow-300">extract_key_phrases</span>(do
             <div class="fluent-card p-6 sm:p-8 bg-azure-900 text-white flex flex-col sm:flex-row items-center justify-between gap-6">
                 <div class="space-y-1 text-center sm:text-left">
                     <h3 class="text-xl font-bold">Spreman/na za proveru znanja?</h3>
-                    <p class="text-azure-200 text-sm">Pređi na interaktivni simulator sa svih 60 pitanja iz AI-901 probnog testa.</p>
+                    <p class="text-azure-200 text-sm">Pređi na simulator sa <span data-qtotal></span> pitanja iz svih 10 oblasti. Zvaničnu vežbu nudi i Microsoftov besplatni <a href="https://aka.ms/AI901-PA" target="_blank" rel="noopener" class="underline text-white">Practice Assessment</a>.</p>
                 </div>
                 <button onclick="switchView('quiz')" class="w-full sm:w-auto bg-azure-500 hover:bg-azure-400 text-white font-semibold px-6 py-3.5 rounded-lg shadow-lg transition flex items-center justify-center space-x-2 shrink-0">
                     <span>Pređi na interaktivni test</span>
@@ -414,7 +968,7 @@ phrases_res = client.<span class="text-yellow-300">extract_key_phrases</span>(do
         </section>
 
         <!-- ===================================================================== -->
-        <!-- SEKCIJA 2: INTERAKTIVNI TEST (60 ISPITNIH PITANJA)                    -->
+        <!-- SEKCIJA 2: INTERAKTIVNI TEST                                         -->
         <!-- ===================================================================== -->
         <section id="view-quiz" class="hidden space-y-6">
 
@@ -429,18 +983,30 @@ phrases_res = client.<span class="text-yellow-300">extract_key_phrases</span>(do
                 <!-- Izbor režima (obima pitanja) -->
                 <div class="space-y-3">
                     <label class="block text-sm font-semibold text-gray-800">1. Izaberi skup pitanja:</label>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <button type="button" onclick="selectQuizMode('all')" id="mode-all" class="mode-card text-left p-4 rounded-xl border-2 border-azure-500 bg-azure-50 transition">
-                            <div class="font-bold text-azure-900 text-base">Ceo ispit (60 pitanja)</div>
-                            <div class="text-xs text-azure-700 mt-1">Kompletan mock test iz svih 5 oblasti po redosledu ili izmešano.</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <button type="button" onclick="selectQuizMode('exam')" id="mode-exam" class="mode-card text-left p-4 rounded-xl border-2 border-azure-500 bg-azure-50 transition">
+                            <div class="font-bold text-azure-900 text-base">Simulacija ispita (50)</div>
+                            <div class="text-xs text-gray-500 mt-1">50 nasumičnih pitanja raspoređenih kao na ispitu: oko 42% grupa 1 i 58% grupa 2.</div>
+                        </button>
+                        <button type="button" onclick="selectQuizMode('all')" id="mode-all" class="mode-card text-left p-4 rounded-xl border-2 border-gray-200 hover:border-azure-300 bg-white transition">
+                            <div class="font-bold text-gray-900 text-base">Sva pitanja (<span data-qtotal></span>)</div>
+                            <div class="text-xs text-gray-500 mt-1">Cela baza iz svih 10 oblasti, po redosledu ili izmešano.</div>
                         </button>
                         <button type="button" onclick="selectQuizMode('short')" id="mode-short" class="mode-card text-left p-4 rounded-xl border-2 border-gray-200 hover:border-azure-300 bg-white transition">
-                            <div class="font-bold text-gray-900 text-base">Brzi test (15 pitanja)</div>
-                            <div class="text-xs text-gray-500 mt-1">15 nasumično izabranih pitanja iz celokupne baze za brzu vežbu.</div>
+                            <div class="font-bold text-gray-900 text-base">Brzi test (15)</div>
+                            <div class="text-xs text-gray-500 mt-1">15 nasumičnih pitanja iz cele baze za kratku vežbu.</div>
                         </button>
                         <button type="button" onclick="selectQuizMode('category')" id="mode-category" class="mode-card text-left p-4 rounded-xl border-2 border-gray-200 hover:border-azure-300 bg-white transition">
-                            <div class="font-bold text-gray-900 text-base">Po pojedinačnoj oblasti</div>
-                            <div class="text-xs text-gray-500 mt-1">Fokusiraj se samo na jednu od 5 oblasti (npr. Responsible AI).</div>
+                            <div class="font-bold text-gray-900 text-base">Po oblasti</div>
+                            <div class="text-xs text-gray-500 mt-1">Vežbaj samo jednu od 10 oblasti (npr. Agenti).</div>
+                        </button>
+                        <button type="button" onclick="selectQuizMode('missed')" id="mode-missed" class="mode-card text-left p-4 rounded-xl border-2 border-gray-200 hover:border-azure-300 bg-white transition">
+                            <div class="font-bold text-gray-900 text-base">Moja pogrešna (<span id="missed-count">0</span>)</div>
+                            <div class="text-xs text-gray-500 mt-1">Pitanja na koja si poslednji put odgovorio/la netačno. Pamti se u ovom browseru.</div>
+                        </button>
+                        <button type="button" onclick="selectQuizMode('unseen')" id="mode-unseen" class="mode-card text-left p-4 rounded-xl border-2 border-gray-200 hover:border-azure-300 bg-white transition">
+                            <div class="font-bold text-gray-900 text-base">Neviđena (<span id="unseen-count">0</span>)</div>
+                            <div class="text-xs text-gray-500 mt-1">Pitanja na koja još nisi odgovarao/la.</div>
                         </button>
                     </div>
                 </div>
@@ -448,14 +1014,10 @@ phrases_res = client.<span class="text-yellow-300">extract_key_phrases</span>(do
                 <!-- Padajući meni za izbor oblasti (prikazuje se samo kad je izabrano 'category') -->
                 <div id="category-selector-box" class="hidden space-y-2 bg-gray-50 p-4 rounded-xl border border-gray-200">
                     <label for="category-select" class="block text-sm font-semibold text-gray-800">Izaberi oblast za vežbanje:</label>
-                    <select id="category-select" class="w-full sm:w-auto min-w-[300px] bg-white border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-azure-500">
-                        <option value="1">1. Azure AI Foundry Portal i postavljanje modela (12 pitanja)</option>
-                        <option value="2">2. Multimodalni audio zahtevi u Chat Completions API-ju (8 pitanja)</option>
-                        <option value="3">3. Azure Content Understanding i obrada dokumenata (10 pitanja)</option>
-                        <option value="4">4. Analiza teksta / Azure Language Python SDK (10 pitanja)</option>
-                        <option value="5">5. Odgovorna veštačka inteligencija / Responsible AI (20 pitanja)</option>
-                    </select>
+                    <select id="category-select" class="w-full sm:w-auto sm:min-w-[300px] bg-white border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm font-medium text-gray-800 focus:outline-none focus:ring-2 focus:ring-azure-500"></select>
                 </div>
+
+                <div id="mode-empty-msg" class="hidden bg-amber-50 border border-amber-300 text-amber-800 text-sm px-4 py-2.5 rounded-lg"></div>
 
                 <!-- Dodatne opcije -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-gray-100">
@@ -469,6 +1031,16 @@ phrases_res = client.<span class="text-yellow-300">extract_key_phrases</span>(do
                         <span>Započni test</span>
                     </button>
                 </div>
+
+                <!-- Napredak po oblastima (localStorage) -->
+                <div class="space-y-3 pt-4 border-t border-gray-100">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-semibold text-gray-800">Tvoj napredak po oblastima</h3>
+                        <button onclick="resetProgress()" class="text-xs text-gray-500 hover:text-gray-800 underline">Obriši napredak</button>
+                    </div>
+                    <p class="text-xs text-gray-500">Računa se poslednji odgovor na svako pitanje. Napredak se čuva samo u ovom browseru.</p>
+                    <div id="progress-overview" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3"></div>
+                </div>
             </div>
 
             <!-- EKRAN 2B: Aktivni test -->
@@ -477,7 +1049,7 @@ phrases_res = client.<span class="text-yellow-300">extract_key_phrases</span>(do
                 <div class="fluent-card p-4 sm:p-5 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
                         <div class="flex items-center space-x-3">
-                            <span id="question-counter" class="font-bold text-gray-900">Pitanje 1 od 60</span>
+                            <span id="question-counter" class="font-bold text-gray-900">Pitanje 1</span>
                             <span id="question-category-badge" class="bg-azure-50 text-azure-700 border border-azure-200 text-xs font-medium px-2.5 py-0.5 rounded-full">Oblast 1</span>
                         </div>
                         <div class="flex items-center space-x-4">
@@ -590,6 +1162,12 @@ phrases_res = client.<span class="text-yellow-300">extract_key_phrases</span>(do
                     </button>
                 </div>
 
+                <!-- Rezultat po oblastima -->
+                <div class="space-y-3 pt-6 border-t border-gray-200">
+                    <h3 class="text-lg font-bold text-gray-900">Rezultat po oblastima</h3>
+                    <div id="results-by-category" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3"></div>
+                </div>
+
                 <!-- Detaljan pregled svih odgovorenih pitanja -->
                 <div class="space-y-4 pt-6 border-t border-gray-200">
                     <h3 class="text-lg font-bold text-gray-900">Pregled odgovora i objašnjenja</h3>
@@ -603,15 +1181,19 @@ phrases_res = client.<span class="text-yellow-300">extract_key_phrases</span>(do
     <!-- Footer -->
     <footer class="bg-white border-t border-gray-200 mt-12 py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
-            <div>Priprema za ispit <strong>Microsoft Certified: Azure AI Fundamentals (AI-901)</strong> • Baza od 60 ispitnih pitanja</div>
+            <div>Priprema za ispit <strong>Microsoft Certified: Azure AI Fundamentals (AI-901)</strong> • Baza od <span data-qtotal></span> pitanja</div>
             <div>Prag prolaznosti na zvaničnom ispitu: <strong>700 / 1000 poena (70%)</strong></div>
         </div>
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- JAVASCRIPT LOGIKA I KOMPLETNA BAZA OD 60 ISPITNIH PITANJA             -->
+    <!-- BAZA PITANJA I LOGIKA TESTA                                          -->
     <!-- ===================================================================== -->
     <script src="data/questions.js"></script>
+    <script src="data/questions-koncepti.js"></script>
+    <script src="data/questions-foundry.js"></script>
+    <script src="data/questions-vizija.js"></script>
+    <script src="data/questions-dopuna.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>

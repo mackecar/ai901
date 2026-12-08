@@ -1,28 +1,48 @@
 /**
- * Nazivi 5 glavnih oblasti za AI-901 ispit
+ * Oblasti prate zvanični "Skills measured" za AI-901 (verzija od 15. aprila 2026).
+ * group 1 = Identify AI concepts and capabilities (40–45%)
+ * group 2 = Implement AI solutions by using Microsoft Foundry (55–60%)
  */
-const CATEGORIES = {
-    1: "1. Azure AI Foundry Portal",
-    2: "2. Multimodalni Audio API",
-    3: "3. Content Understanding",
-    4: "4. Analiza Teksta (Language SDK)",
-    5: "5. Responsible AI"
+const CATEGORY_INFO = {
+    1:  { name: "Responsible AI", group: 1 },
+    2:  { name: "Generativni AI modeli i promptovi", group: 1 },
+    3:  { name: "AI scenariji i izbor servisa", group: 1 },
+    4:  { name: "Analiza teksta (Azure Language)", group: 1 },
+    5:  { name: "Foundry portal i Foundry SDK", group: 2 },
+    6:  { name: "Agenti u Foundry-ju", group: 2 },
+    7:  { name: "Multimodalni audio (Chat API)", group: 2 },
+    8:  { name: "Azure Speech (STT, TTS, prevod)", group: 2 },
+    9:  { name: "Vizija i generisanje slika", group: 2 },
+    10: { name: "Content Understanding", group: 2 }
 };
 
+const GROUPS = {
+    1: { name: "Identifikovanje AI koncepata i mogućnosti", weight: 0.42 },
+    2: { name: "Implementacija AI rešenja u Microsoft Foundry-ju", weight: 0.58 }
+};
+
+// Kratki nazivi oblasti sa rednim brojem (koriste se u bedževima i padajućem meniju)
+const CATEGORIES = Object.fromEntries(
+    Object.entries(CATEGORY_INFO).map(([id, c]) => [id, `${id}. ${c.name}`])
+);
+
 /**
- * Kompletna baza od 60 pitanja iz AI-901 Mock Test videa.
+ * Baza pitanja.
  * Tipovi pitanja:
- * - 'single': Jedan tačan odgovor (correct: index)
- * - 'multi': Više tačnih odgovora (correct: [index1, index2, ...], requiredCount: N)
- * - 'matrix': Tvrdnje Da/Ne (statements: [...], correct: [true, false, true])
+ * - "single": jedan tačan odgovor (correct: index)
+ * - "multi": više tačnih odgovora (correct: [index1, index2, ...], requiredCount: N)
+ * - "matrix": tvrdnje Da/Ne (statements: [...], correct: [true, false, true])
+ *
+ * Nova pitanja se dodaju preko addQuestions(categoryId, [...]) u fajlovima data/questions-*.js;
+ * id se dodeljuje automatski.
  */
 const QUESTIONS_DB = [
-    // --- OBLAST 1: Postavljanje modela i rad u Azure AI Foundry portalu (12 pitanja) ---
+    // --- OBLAST 5: Foundry portal i postavljanje modela ---
     {
         id: 1,
-        category: 1,
+        category: 5,
         type: "single",
-        question: "Razvijate aplikaciju koristeći Chat Completions API u Azure AI Foundry-ju. Koja podešavanja treba dodati u zahtev da bi model pored teksta vratio i govorni odgovor?",
+        question: "Razvijate aplikaciju koristeći Chat Completions API u Microsoft Foundry-ju. Koja podešavanja treba dodati u zahtev da bi model pored teksta vratio i govorni odgovor?",
         options: [
             'modalities: ["text", "audio"] uz objekat audio (npr. voice: "alloy", format: "wav")',
             'output_type: "speech" uz parametar language: "en-US"',
@@ -34,9 +54,9 @@ const QUESTIONS_DB = [
     },
     {
         id: 2,
-        category: 1,
+        category: 5,
         type: "single",
-        question: "Želite da izvršite uporedno testiranje (benchmarking) do tri postavljena modela koristeći isti upit direktno u Azure AI Foundry portalu. Koju funkciju koristite?",
+        question: "Želite da izvršite uporedno testiranje (benchmarking) do tri postavljena modela koristeći isti upit direktno u Microsoft Foundry portalu. Koju funkciju koristite?",
         options: [
             "Model catalog",
             "Compare models",
@@ -44,13 +64,13 @@ const QUESTIONS_DB = [
             "Deployment details"
         ],
         correct: 1,
-        explanation: "Funkcija 'Compare models' u Azure AI Foundry portalu omogućava uporedno testiranje do tri postavljena modela istim upitom."
+        explanation: "Funkcija 'Compare models' u Microsoft Foundry portalu omogućava uporedno testiranje do tri postavljena modela istim upitom."
     },
     {
         id: 3,
-        category: 1,
+        category: 5,
         type: "single",
-        question: "Upravo ste pokrenuli postavljanje (deployment) novog modela u Azure AI Foundry portalu. Koji status postavljanja (deployment status) potvrđuje da je model spreman za redovnu upotrebu?",
+        question: "Upravo ste pokrenuli postavljanje (deployment) novog modela u Microsoft Foundry portalu. Koji status postavljanja (deployment status) potvrđuje da je model spreman za redovnu upotrebu?",
         options: [
             "Active",
             "Provisioned",
@@ -62,10 +82,10 @@ const QUESTIONS_DB = [
     },
     {
         id: 4,
-        category: 1,
+        category: 5,
         type: "multi",
         requiredCount: 2,
-        question: "Koja dva preduslova Microsoft navodi za postavljanje partnerskog ili community modela u Azure AI Foundry portalu? (Izaberite dva odgovora)",
+        question: "Koja dva preduslova Microsoft navodi za postavljanje partnerskog ili community modela u Microsoft Foundry portalu? (Izaberite dva odgovora)",
         options: [
             "Uloga Cognitive Services Contributor (ili ekvivalentne dozvole)",
             "Dozvole za Azure Marketplace pretplatu",
@@ -77,9 +97,9 @@ const QUESTIONS_DB = [
     },
     {
         id: 5,
-        category: 1,
+        category: 5,
         type: "single",
-        question: "Preuzeli ste primer koda sa kartice Code u Azure AI Foundry portalu. U kom polju zahteva se prosleđuje deployment_name prilikom programskog pozivanja modela?",
+        question: "Preuzeli ste primer koda sa kartice Code u Microsoft Foundry portalu. U kom polju zahteva se prosleđuje deployment_name prilikom programskog pozivanja modela?",
         options: [
             "endpoint=deployment_name",
             "model=deployment_name",
@@ -91,7 +111,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 6,
-        category: 1,
+        category: 5,
         type: "matrix",
         question: "Procenite tačnost sledećih tvrdnji o Foundry modelima i portalu (Da / Ne):",
         statements: [
@@ -104,9 +124,9 @@ const QUESTIONS_DB = [
     },
     {
         id: 7,
-        category: 1,
+        category: 5,
         type: "single",
-        question: "Koji prekidač u gornjoj traci Azure AI Foundry portala treba da bude uključen da biste pratili aktuelnu Microsoft dokumentaciju?",
+        question: "Koji prekidač u gornjoj traci Microsoft Foundry portala treba da bude uključen da biste pratili aktuelnu Microsoft dokumentaciju?",
         options: [
             "Preview features",
             "New Foundry",
@@ -118,9 +138,9 @@ const QUESTIONS_DB = [
     },
     {
         id: 8,
-        category: 1,
+        category: 5,
         type: "single",
-        question: "Želite da testirate govorne upite kod postavljenog multimodalnog modela u Azure AI Foundry portalu bez pisanja koda. Koji interfejs koristite?",
+        question: "Želite da testirate govorne upite kod postavljenog multimodalnog modela u Microsoft Foundry portalu bez pisanja koda. Koji interfejs koristite?",
         options: [
             "Audio studio",
             "Chat playground",
@@ -132,9 +152,9 @@ const QUESTIONS_DB = [
     },
     {
         id: 9,
-        category: 1,
+        category: 5,
         type: "single",
-        question: "Koju putanju u aktuelnom Azure AI Foundry portalu prvo birate da biste započeli novo postavljanje modela?",
+        question: "Koju putanju u aktuelnom Microsoft Foundry portalu prvo birate da biste započeli novo postavljanje modela?",
         options: [
             "Management -> Deployments",
             "Discover -> Models",
@@ -146,10 +166,10 @@ const QUESTIONS_DB = [
     },
     {
         id: 10,
-        category: 1,
+        category: 5,
         type: "multi",
         requiredCount: 3,
-        question: "Koje tri tvrdnje tačno povezuju funkcije Azure AI Foundry portala sa njihovim namenama? (Izaberite tri odgovora)",
+        question: "Koje tri tvrdnje tačno povezuju funkcije Microsoft Foundry portala sa njihovim namenama? (Izaberite tri odgovora)",
         options: [
             "Discover models — pokretanje novog postavljanja modela",
             "Deployment details page — pregled krajnjih tačaka (endpoints) i ključeva",
@@ -161,7 +181,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 11,
-        category: 1,
+        category: 5,
         type: "multi",
         requiredCount: 2,
         question: "Koje dve radnje Microsoft navodi nakon otvaranja postavljenog modela u playground-u? (Izaberite dva odgovora)",
@@ -176,7 +196,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 12,
-        category: 1,
+        category: 5,
         type: "single",
         question: "Postavili ste model pod nazivom 'ops-assistant'. Koji deo Python koda iz primera sa kartice Code prosleđuje ovaj naziv prilikom poziva?",
         options: [
@@ -189,10 +209,10 @@ const QUESTIONS_DB = [
         explanation: "Naziv postavljenog modela prosleđuje se kroz parametar model=\"ops-assistant\"."
     },
 
-    // --- OBLAST 2: Multimodalni audio zahtevi (Chat Completions API) (8 pitanja) ---
+    // --- OBLAST 7: Multimodalni audio zahtevi (Chat Completions API) ---
     {
         id: 13,
-        category: 2,
+        category: 7,
         type: "single",
         question: "Koja struktura koda se koristi u Chat Completions zahtevu za slanje govornog upita direktno kao ugrađenih (inline) kodiranih audio podataka?",
         options: [
@@ -206,7 +226,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 14,
-        category: 2,
+        category: 7,
         type: "multi",
         requiredCount: 2,
         question: "Koja dva elementa zahteva su potrebna da bi postavljeni multimodalni model prihvatio govorni upit i vratio govorni odgovor? (Izaberite dva odgovora)",
@@ -221,7 +241,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 15,
-        category: 2,
+        category: 7,
         type: "single",
         question: "Koji tip stavke sadržaja se koristi u multimodalnom zahtevu kada se audio fajl nalazi na dostupnoj lokaciji u oblaku (cloud)?",
         options: [
@@ -235,9 +255,9 @@ const QUESTIONS_DB = [
     },
     {
         id: 16,
-        category: 2,
+        category: 7,
         type: "matrix",
-        question: "Procenite tačnost sledećih tvrdnji o audio funkcionalnostima u Azure AI Foundry-ju (Da / Ne):",
+        question: "Procenite tačnost sledećih tvrdnji o audio funkcionalnostima u Microsoft Foundry-ju (Da / Ne):",
         statements: [
             "Modeli sa podrškom za zvuk uvode audio modalitet u postojeći Chat Completions API.",
             "U Chat playground-u možete snimiti i priložiti audio fajlove.",
@@ -248,9 +268,9 @@ const QUESTIONS_DB = [
     },
     {
         id: 17,
-        category: 2,
+        category: 7,
         type: "single",
-        question: "Šta mora postojati u vašem Azure AI Foundry projektu pre nego što pošaljete audio u Chat Completions zahtevu?",
+        question: "Šta mora postojati u vašem Microsoft Foundry projektu pre nego što pošaljete audio u Chat Completions zahtevu?",
         options: [
             "Postavljeni Chat Completions model sa podrškom za zvuk i slike",
             "Poseban Azure Speech-to-Text resurs povezan preko webhook-a",
@@ -262,7 +282,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 18,
-        category: 2,
+        category: 7,
         type: "multi",
         requiredCount: 2,
         question: "Koje dve radnje odgovaraju slanju govornog upita postavljenom multimodalnom modelu putem koda? (Izaberite dva odgovora)",
@@ -277,7 +297,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 19,
-        category: 2,
+        category: 7,
         type: "multi",
         requiredCount: 3,
         question: "Koje tri tvrdnje tačno povezuju multimodalne audio pojmove sa njihovim ulogama? (Izaberite tri odgovora)",
@@ -292,7 +312,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 20,
-        category: 2,
+        category: 7,
         type: "single",
         question: "Koja tvrdnja najbolje opisuje ulogu parametra audio_url u multimodalnom chat zahtevu?",
         options: [
@@ -305,10 +325,10 @@ const QUESTIONS_DB = [
         explanation: "Parametar audio_url omogućava modelu da pristupi i obradi audio zapis koji se nalazi na dostupnoj lokaciji u oblaku."
     },
 
-    // --- OBLAST 3: Razumevanje sadržaja i obrada dokumenata (Azure Content Understanding) (10 pitanja) ---
+    // --- OBLAST 10: Content Understanding (dokumenti) ---
     {
         id: 21,
-        category: 3,
+        category: 10,
         type: "single",
         question: "Koji osnovni analizator (baseAnalyzerId) u Python-u koristite pri kreiranju prilagođenog analizatora za poslovne obrasce?",
         options: [
@@ -322,7 +342,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 22,
-        category: 3,
+        category: 10,
         type: "single",
         question: "Koji unapred izgrađeni analizator koristite za izdvajanje strukturiranih polja iz faktura (dobavljač, datum, ukupan iznos) uz minimalno podešavanje?",
         options: [
@@ -336,7 +356,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 23,
-        category: 3,
+        category: 10,
         type: "single",
         question: "Koju vrednost treba proslediti za ID analizatora u Python aplikaciji koja šalje fakturu u Azure Content Understanding?",
         options: [
@@ -350,7 +370,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 24,
-        category: 3,
+        category: 10,
         type: "single",
         question: "Imate različite tipove obrazaca i želite da izvučete slobodne parove ključ-vrednost bez unapred definisane šeme. Koji analizator treba koristiti?",
         options: [
@@ -364,7 +384,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 25,
-        category: 3,
+        category: 10,
         type: "multi",
         requiredCount: 3,
         question: "Koje tri tvrdnje tačno povezuju analizatore i opcije Azure Content Understanding-a sa njihovim namenama? (Izaberite tri odgovora)",
@@ -379,7 +399,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 26,
-        category: 3,
+        category: 10,
         type: "matrix",
         question: "Procenite tačnost sledećih tvrdnji o analizatorima dokumenata (Da / Ne):",
         statements: [
@@ -392,7 +412,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 27,
-        category: 3,
+        category: 10,
         type: "single",
         question: "Dobili ste novi tip poslovnog obrasca i želite da Foundry Tools automatski predloži odgovarajuću šemu polja pre nego što napravite prilagođeni analizator. Koji analizator koristite?",
         options: [
@@ -406,7 +426,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 28,
-        category: 3,
+        category: 10,
         type: "multi",
         requiredCount: 2,
         question: "Kreirate prilagođeni analizator koji treba da čita skenirane PDF obrasce troškova (zasnovane na slikama) i da za svako izdvojeno polje vrati lokaciju na stranici i pouzdanost. Koje dve opcije konfiguracije su potrebne? (Izaberite dva odgovora)",
@@ -421,7 +441,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 29,
-        category: 3,
+        category: 10,
         type: "single",
         question: "Šta programer treba da uradi nakon što preuzme i izmeni šemu unapred izgrađenog analizatora kako bi obezbedio stabilan rad u produkciji kroz različite verzije API-ja?",
         options: [
@@ -435,7 +455,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 30,
-        category: 3,
+        category: 10,
         type: "single",
         question: "Koju metodu generisanja koristite pri definisanju prilagođenog polja za broj fakture (invoice_number) koje treba direktno izvući iz dokumenta?",
         options: [
@@ -448,7 +468,7 @@ const QUESTIONS_DB = [
         explanation: "Za direktno izdvajanje vrednosti polja iz teksta dokumenta koristi se method=GenerationMethod.EXTRACT."
     },
 
-    // --- OBLAST 4: Analiza teksta (Azure Text Analytics / Language) (10 pitanja) ---
+    // --- OBLAST 4: Analiza teksta (Azure Language) ---
     {
         id: 31,
         category: 4,
@@ -592,10 +612,10 @@ const QUESTIONS_DB = [
         explanation: "Sentiment analysis određuje da li je recenzija pozitivna ili negativna, dok Summarization pravi kratku sažetu verziju dugog transkripta."
     },
 
-    // --- OBLAST 5: Odgovorna veštačka inteligencija (Responsible AI) (20 pitanja) ---
+    // --- OBLAST 1: Responsible AI (odgovornost i pravičnost) ---
     {
         id: 41,
-        category: 5,
+        category: 1,
         type: "single",
         question: "Koju liniju koda programer treba da upotrebi kako bi sačuvao zapis pregleda pre postavljanja AI modela radi obezbeđivanja odgovornosti (accountability)?",
         options: [
@@ -609,7 +629,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 42,
-        category: 5,
+        category: 1,
         type: "multi",
         requiredCount: 2,
         question: "Koja dva pitanja tim treba da postavi pri proveri odgovornosti (accountability) AI rešenja? (Izaberite dva odgovora)",
@@ -624,7 +644,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 43,
-        category: 5,
+        category: 1,
         type: "single",
         question: "Dva kandidata sa veoma sličnim finansijskim stanjem dobijaju različite odluke o odobrenju kredita zbog pripadnosti različitim demografskim grupama. Koji princip odgovorne AI je direktno pogođen?",
         options: [
@@ -638,7 +658,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 44,
-        category: 5,
+        category: 1,
         type: "single",
         question: "Koja radnja je najuže povezana sa odgovornošću (accountability), a ne sa transparentnošću, privatnošću ili inkluzivnošću?",
         options: [
@@ -652,7 +672,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 45,
-        category: 5,
+        category: 1,
         type: "matrix",
         question: "Procenite tačnost sledećih tvrdnji o principu pravičnosti (Fairness) u odgovornoj AI (Da / Ne):",
         statements: [
@@ -665,7 +685,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 46,
-        category: 5,
+        category: 1,
         type: "multi",
         requiredCount: 2,
         question: "Koje dve prakse najbolje podržavaju odgovornost (accountability) u AI rešenju? (Izaberite dva odgovora)",
@@ -680,7 +700,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 47,
-        category: 5,
+        category: 1,
         type: "multi",
         requiredCount: 2,
         question: "Koje dve radnje najbolje pomažu timu da proceni da li je model za zapošljavanje pravičan (fair) pre postavljanja u produkciju? (Izaberite dva odgovora)",
@@ -695,7 +715,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 48,
-        category: 5,
+        category: 1,
         type: "multi",
         requiredCount: 3,
         question: "Koje tri tvrdnje tačno povezuju principe odgovorne AI sa praksama upravljanja? (Izaberite tri odgovora)",
@@ -710,7 +730,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 49,
-        category: 5,
+        category: 1,
         type: "single",
         question: "Model za regrutaciju dosledno niže ocenjuje kandidate jedne starosne grupe uprkos tome što imaju slične kvalifikacije kao ostali kandidati. Koji je najbolji odgovor zasnovan na principu pravičnosti?",
         options: [
@@ -724,7 +744,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 50,
-        category: 5,
+        category: 1,
         type: "single",
         question: "Koja tvrdnja najbolje opisuje pravičnost (fairness) u AI rešenju?",
         options: [
@@ -738,7 +758,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 51,
-        category: 5,
+        category: 1,
         type: "multi",
         requiredCount: 2,
         question: "Koje dve situacije su najjači pokazatelji rizika po pravičnost (fairness) u AI rešenju? (Izaberite dva odgovora)",
@@ -753,7 +773,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 52,
-        category: 5,
+        category: 1,
         type: "matrix",
         question: "Procenite tačnost sledećih tvrdnji o podacima, inkluzivnosti i pravičnosti (Da / Ne):",
         statements: [
@@ -766,7 +786,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 53,
-        category: 5,
+        category: 1,
         type: "single",
         question: "Koji je najbolji praktični korak za unapređenje provere pravičnosti pre postavljanja modela u produkciju?",
         options: [
@@ -780,7 +800,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 54,
-        category: 5,
+        category: 1,
         type: "single",
         question: "Kompanija koristi AI model za određivanje prioriteta zahteva za osiguranje. Koja praksa najbolje podržava odgovornost (accountability)?",
         options: [
@@ -794,7 +814,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 55,
-        category: 5,
+        category: 1,
         type: "single",
         question: "Koji princip odgovorne veštačke inteligencije znači da ljudi ostaju odgovorni za način na koji se AI sistem dizajnira, postavlja i nadgleda?",
         options: [
@@ -808,7 +828,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 56,
-        category: 5,
+        category: 1,
         type: "single",
         question: "Kakvi podaci za obuku i procenu treba da budu u odnosu na populaciju na koju će AI sistem uticati da bi se smanjila pristrasnost?",
         options: [
@@ -822,7 +842,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 57,
-        category: 5,
+        category: 1,
         type: "matrix",
         question: "Procenite tačnost sledećih tvrdnji o konačnom autoritetu i odgovornosti (Da / Ne):",
         statements: [
@@ -835,7 +855,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 58,
-        category: 5,
+        category: 1,
         type: "single",
         question: "Banka koristi AI za preporuku da li zahtev za kredit treba proslediti na ručni pregled. Koji izbor dizajna najbolje odražava odgovornost (accountability)?",
         options: [
@@ -849,7 +869,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 59,
-        category: 5,
+        category: 1,
         type: "single",
         question: "Šta organizacija ostaje u pogledu načina korišćenja i upravljanja AI rešenjem čak i kada koristi upravljane (managed) AI usluge u oblaku?",
         options: [
@@ -863,7 +883,7 @@ const QUESTIONS_DB = [
     },
     {
         id: 60,
-        category: 5,
+        category: 1,
         type: "multi",
         requiredCount: 3,
         question: "Koje tri tvrdnje tačno povezuju princip pravičnosti (fairness) sa odgovarajućim praksama? (Izaberite tri odgovora)",
@@ -877,3 +897,9 @@ const QUESTIONS_DB = [
         explanation: "Pravičnost se obezbeđuje izbegavanjem različitog tretmana sličnih grupa, korišćenjem reprezentativnih podataka i poređenjem ishoda po osetljivim grupama."
     }
 ];
+
+function addQuestions(category, list) {
+    list.forEach(q => {
+        QUESTIONS_DB.push({ id: QUESTIONS_DB.length + 1, category, ...q });
+    });
+}
